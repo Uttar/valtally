@@ -1,0 +1,27 @@
+name: Full verification
+
+# Run separately when requested; never on an ordinary task push or PR.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: valtally-full-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out the candidate
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Run the separate full suite
+        env:
+          VALTALLY_VERIFY_RUN_ID: ci-full-${{ github.run_id }}-${{ github.run_attempt }}
+        run: scripts/verify.sh --full

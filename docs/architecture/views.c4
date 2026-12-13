@@ -1,0 +1,53 @@
+views {
+  view index {
+    title '01 · Product context'
+    description 'Implemented accounting, authorized actors, selected history and locally parsed receipt bundles. Open Valtally to explore its containers. Colours identify owners; arrows name interactions, not proof of runtime correctness.'
+    link ./evidence/provenance.html 'Build / source revision'
+    include owner, agent, history, prices, identity, valtally
+    autoLayout LeftRight
+  }
+  view containers of valtally {
+    title '02 · Containers'
+    description 'The PWA and helper call one backend. Modules are not microservices. Open Backend for ownership boundaries. No production infrastructure or private financial data is included.'
+    include owner, agent, history, prices, identity, valtally.pwa, valtally.helper, valtally.backend, valtally.database, valtally.readReplica
+    autoLayout LeftRight
+  }
+  view owners of valtally.backend {
+    title '03 · Backend owners'
+    description 'Domain ownership and trusted plugin registration inside one backend. Account activation controls routes, jobs and browser contributions. Shared factories remain installed. Ledger alone creates postings; other owners participate through services. Reporting values both account balances and dated Property estimates; Budgeting consumes authorized Calendar occurrences and frozen monthly Ledger scopes. Open Ledger for detail.'
+    include valtally.backend.*
+    autoLayout TopBottom
+  }
+  view ledger of valtally.backend.ledger {
+    title '04 · Ledger detail'
+    description 'Reference data, commands, immutable corrections and current-only reads. Account placement/currency changes are atomic; only unused identities may be corrected or tombstoned, with private dependency inspection minimized to a blocking reason. Budgeting consumes the same current category postings. Shared infrastructure owners receive the same transaction. Select Expense / income for implementation evidence; use the Expense flow view for ordered steps.'
+    include valtally.backend.ledger.*, valtally.backend.assets, valtally.backend.debts, valtally.backend.producers, valtally.database
+    autoLayout LeftRight
+  }
+  dynamic view expense {
+    title '05 · Add an expense'
+    description 'Successful owner-session path, shown in order. Preview and commit are separate requests. A stale/expired preview requires fresh confirmation; cancellation has no financial effect. Durable replay returns the original result without another posting. The server-side work in steps 7–9 shares one database transaction; an exception rolls all effects back. Click steps for notes and nodes for source links.'
+    owner -> valtally.pwa '1. Enter exact amount, account and category'
+    valtally.pwa -> valtally.backend.http '2. Request preview; session + CSRF'
+    valtally.backend.http -> valtally.backend.ledger.transactions '3. Authorize and compute consequences' {
+      notes 'The HTTP hook and endpoint enforce authentication/authorization. Ledger validates membership and reference state. Preview reads current balances and returns bounded consequences plus an opaque receipt; no posting is created.'
+    }
+    valtally.backend.ledger.transactions -> valtally.pwa '4. Return preview through HTTP boundary'
+    owner -> valtally.pwa '5. Review and explicitly Save'
+    valtally.pwa -> valtally.backend.http '6. Commit: command + receipt + idempotency key'
+    valtally.backend.http -> valtally.backend.ledger.transactions '7. Recheck authority; enter tenant transaction' {
+      notes 'Access is checked again. Resolve durable replay first; otherwise acquire idempotency and Ledger locks, validate current reference state and receipt. A stale receipt creates no financial effect.'
+    }
+    valtally.backend.ledger.transactions -> valtally.database '8. Write one balanced current revision' {
+      notes 'Inside the same transaction: reserve the command result, allocate the ledger version, create the entry/revision, exact per-asset postings, revision tags and optional items. Itemized expenses keep one account posting and allocate amounts to category postings. Only Ledger writes these domain tables.'
+    }
+    valtally.backend.ledger.transactions -> valtally.backend.producers '9. Append audit / outbox through owners' {
+      notes 'These owners receive the same Kysely transaction; this is not asynchronous delivery. The outer Unit of Work commits all effects together, or rolls them all back on failure.'
+    }
+    valtally.backend.http -> valtally.pwa '10. Return committed stable identity'
+    valtally.pwa -> valtally.backend.ledger.reads '11. Refresh journal / balances through HTTP' {
+      notes 'This arrow abbreviates the authenticated HTTP read path; the browser never calls a module or database directly. Refresh failure must not lose known commit success. A lost commit response retries the same idempotent command.'
+    }
+    autoLayout LeftRight
+  }
+}

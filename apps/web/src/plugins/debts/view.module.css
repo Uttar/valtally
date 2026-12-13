@@ -1,0 +1,163 @@
+.workspace {
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+.panel header,
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.workspace h2 {
+  font-size: 1.15rem;
+  margin-block: 0 0.75rem;
+}
+.toolbar {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-block: 1rem;
+}
+.grid {
+  margin-block: 1rem;
+}
+.panel {
+  padding-block: 1rem;
+  border-block-start: 1px solid var(--line);
+  min-inline-size: 0;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.metrics dt {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+.metrics dd {
+  margin: 0.4rem 0;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 480px) {
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+  .metrics div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: baseline;
+  }
+}
+.form {
+  padding: 0;
+}
+.form fieldset {
+  border: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+@media (max-width: 440px) {
+  .form fieldset > * {
+    grid-column: 1 / -1;
+  }
+}
+.form textarea {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  min-block-size: 5rem;
+  resize: vertical;
+}
+.note {
+  white-space: pre-wrap;
+}
+.state {
+  font-weight: 650;
+}
+.panel[data-state='overdue'] .state,
+.panel[data-state='review'] .state {
+  color: var(--danger);
+}
+
+.toolbar > div {
+  min-inline-size: 0;
+}
+.toolbar > label,
+.toolbar > div:has(> input[role='combobox']) {
+  flex: 1 1 12rem;
+}
+.workspace .personLink {
+  font: inherit;
+  font-weight: inherit;
+  text-align: start;
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.workspace .personLink:not(:disabled):hover {
+  text-decoration: underline;
+}
+.tableCaption {
+  text-align: start;
+  font-weight: 650;
+  padding-block: 0.75rem;
+}
+.operationLeg {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.operationLeg > bdi:last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+.viewModes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.filters {
+  align-items: end;
+  padding-block: 1rem;
+  border-block: 1px solid var(--line);
+}
+
+@media (max-width: 600px) {
+  .workspace .activityTable,
+  .activityTable tbody,
+  .activityTable caption {
+    display: block;
+  }
+  .activityTable thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .activityTable tbody tr {
+    display: grid;
+    gap: 0.5rem;
+    padding-block: 0.75rem;
+    border-block-end: 1px solid var(--line);
+  }
+  .workspace .activityTable td {
+    padding: 0;
+    border: 0;
+    white-space: normal;
+  }
+  .operationLeg {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+  }
+  .activityTable button {
+    min-block-size: 2.75rem;
+  }
+}

@@ -1,0 +1,113 @@
+.content {
+  inline-size: 100%;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-end: 1rem;
+}
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+}
+.toolbar .tabs button {
+  min-block-size: 2.75rem;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  box-shadow: none;
+}
+.toolbar .tabs button[aria-pressed='true'] {
+  border-block-end-color: var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-weight: 650;
+}
+.filters {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-block-end: 0.75rem;
+}
+.status,
+.direction {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+}
+.status > span,
+.direction > span {
+  color: var(--ink-muted);
+}
+.status select {
+  min-block-size: 2.75rem;
+  padding: 0.35rem 0.65rem;
+  color: var(--ink);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font: inherit;
+}
+.segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0;
+  border-radius: var(--radius);
+  background: var(--surface-subtle);
+}
+.direction .segments button {
+  min-block-size: 2.75rem;
+  padding: 0.35rem 0.75rem;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.direction .segments button[aria-pressed='true'] {
+  background: var(--surface-raised);
+  color: var(--accent);
+  font-weight: 650;
+  box-shadow: var(--shadow);
+}
+.search {
+  max-inline-size: 32rem;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.5rem auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.25rem;
+  border-block-end: 1px solid var(--line);
+}
+.row .edit {
+  min-block-size: 2.75rem;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+@media (max-width: 36rem) {
+  .search {
+    max-inline-size: none;
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .row > span {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .row > button {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}

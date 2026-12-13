@@ -1,0 +1,950 @@
+.page {
+  display: flex;
+  justify-content: center;
+  align-items: safe center;
+  min-block-size: 100dvh;
+  padding: clamp(1rem, 6vh, 4rem) 1rem;
+}
+
+.panel {
+  inline-size: min(28rem, 100%);
+  min-inline-size: 0;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 5vw, 2rem);
+}
+
+.accessHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-end: 1.75rem;
+}
+.accessHeader > span {
+  padding: 0;
+  letter-spacing: -0.035em;
+  font-size: 1.25rem;
+}
+.accessHeader > span > span {
+  display: inline;
+}
+.accessHeader .switcher {
+  margin: 0;
+  align-items: center;
+}
+.accessHeader .switcherSelect {
+  max-inline-size: 100%;
+  border-color: transparent;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-size: 0.875rem;
+  min-block-size: 2.75rem;
+}
+@media (max-width: 430px) {
+  .accessHeader .switcherLabel {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+.title {
+  margin-block: 0 1.25rem;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-weight: 650;
+  max-inline-size: 100%;
+}
+.signInOptions {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+.signInOptions > button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  min-block-size: 3rem;
+}
+.signInOptions svg {
+  flex: none;
+}
+.accessLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 0.75rem;
+}
+.accessLinks button {
+  inline-size: auto;
+  padding-inline: 0;
+  font-size: 0.875rem;
+  min-block-size: 2.75rem;
+  text-decoration: none;
+}
+.accessLinks button:first-child {
+  font-weight: 600;
+}
+.accessLinks button:hover {
+  text-decoration: underline;
+}
+@media (hover: hover) {
+  .submit:not(:disabled):hover {
+    background: color-mix(in srgb, var(--accent) 88%, var(--ink));
+  }
+}
+.lede {
+  margin-block: 0 1.5rem;
+  color: var(--ink-muted);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-block-end: 0.8rem;
+}
+
+.label {
+  font-weight: 600;
+}
+
+.hint {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.input {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 4px);
+  font: inherit;
+  color: inherit;
+  background: var(--vt-bg-input, var(--surface-raised));
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.moneyWithKeyboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.5rem;
+}
+.moneyWithKeyboard > label,
+.moneyWithKeyboard > input {
+  grid-column: 1;
+}
+.moneyWithKeyboard > .fieldError {
+  grid-column: 1 / -1;
+}
+.moneyWithKeyboard .keyboardButton {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-block-size: 2.75rem;
+  padding-inline: 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  color: var(--ink);
+  background: var(--surface-subtle);
+  font-size: 0.875rem;
+  transition-property: border-color, box-shadow;
+}
+/* An amount becomes editable as soon as its account loads. Keep text readable
+   on the first enabled frame, including after a delayed lookup in dark mode. */
+.moneyWithKeyboard button.keyboardButton:disabled {
+  color: var(--ink-muted);
+  background: var(--surface-subtle);
+  opacity: 1;
+}
+.moneyWithKeyboard .keyboardButton[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  box-shadow: none;
+}
+.fieldError {
+  color: var(--danger);
+  font-size: 0.875rem;
+}
+
+.alert {
+  margin-block-end: 1rem;
+  padding: 0.75rem;
+  border: 1px solid var(--danger);
+  border-radius: calc(var(--radius) - 4px);
+  color: var(--danger);
+}
+
+.submit {
+  inline-size: 100%;
+  padding: 0.6rem 1rem;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.signOut {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--surface-raised);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* The language switcher sits above every screen's heading, aligned to the end of the
+   panel so it reads the same way round in a right-to-left interface. */
+.switcher {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-block-end: 0.8rem;
+}
+
+.switcherLabel {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.switcherSelect {
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 4px);
+  font: inherit;
+  color: inherit;
+  background: var(--vt-bg-input, var(--surface-raised));
+  max-inline-size: 12rem;
+}
+
+/* A select holding a few hundred long option labels must never widen the panel. */
+.input {
+  inline-size: 100%;
+  max-inline-size: 100%;
+}
+
+.summary {
+  margin-block: 0 1.5rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.summaryRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  justify-content: space-between;
+  padding-block-end: 0.5rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.summaryLabel {
+  color: var(--ink-muted);
+}
+
+.summaryValue {
+  margin-inline-start: 0;
+  font-weight: 600;
+  /* Long currency names wrap rather than push the panel sideways. */
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block-start: 1.5rem;
+}
+
+.link {
+  color: var(--accent);
+}
+
+.tokenSection {
+  margin-block-start: 2rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.scopeGrid {
+  display: grid;
+  gap: 0.5rem;
+  margin-block: 1.25rem;
+  padding: 0;
+  border: 0;
+}
+
+.scopeChoice {
+  display: flex;
+  align-items: start;
+  gap: 0.5rem;
+}
+
+.tokenDisclosure {
+  margin-block: 1rem;
+  padding: 0.75rem;
+  border: 2px solid var(--accent);
+  border-radius: calc(var(--radius) - 4px);
+}
+
+.tokenSecret {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  padding: 0.5rem;
+  font: inherit;
+  background: var(--surface);
+}
+
+.tokenList {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tokenItem {
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 4px);
+}
+
+.accountStructure {
+  margin-block-start: 2rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.accountSection {
+  margin-block-start: 1.5rem;
+}
+
+.accountSection > form > fieldset > details > summary {
+  min-block-size: 2.75rem;
+  padding-block: 0.5rem;
+  align-content: center;
+}
+
+.accountList {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.accountItem {
+  min-inline-size: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 4px);
+}
+
+.accountName {
+  margin-block: 0 1rem;
+  max-inline-size: 100%;
+}
+
+.importDraft {
+  min-inline-size: 0;
+  margin-block-start: 2rem;
+}
+
+.importDraft fieldset {
+  border: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+
+.importDraft button {
+  max-inline-size: 100%;
+  min-block-size: 2.75rem;
+  margin-block: 0.25rem;
+  margin-inline-end: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--surface-raised);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.importDraft button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.importDraft li > bdi,
+.importDraft li > span {
+  margin-inline-end: 0.5rem;
+}
+
+.importToolbar,
+.importCardHeading,
+.importActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.importToolbar {
+  margin-block: 1.5rem 1rem;
+}
+.importToolbar h3,
+.importCardHeading h3 {
+  margin: 0;
+}
+.importList {
+  border-block-end: 1px solid var(--line);
+}
+.importCard {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-block-start: 1px solid var(--line);
+  border-inline-start: 3px solid transparent;
+}
+.importCard[data-selected='true'] {
+  border-inline-start-color: var(--accent);
+  background: var(--surface-subtle);
+}
+.importCardHeading {
+  align-items: flex-start;
+}
+.importCardHeading h3 {
+  font-size: 1.1rem;
+}
+.importBadge {
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.importBadge[data-state='ready'] {
+  color: var(--accent);
+}
+.importMeta {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+.importCardProgress {
+  display: grid;
+  gap: 0.5rem;
+  margin-block: 0.75rem;
+  font-size: 0.9rem;
+}
+.importCardProgress progress {
+  inline-size: 100%;
+  block-size: 0.4rem;
+  accent-color: var(--accent);
+}
+.importActions {
+  justify-content: flex-start;
+  margin-block-start: auto;
+}
+.importDraft .importPrimary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+.importDraft .importDanger {
+  color: var(--danger);
+}
+.importDraft button:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+.importDraft button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.importReview,
+.importFinal {
+  margin-block-start: 1.5rem;
+  padding-block: 1.5rem;
+  border-block-start: 1px solid var(--line);
+}
+.importReview > h3,
+.importFinal > h3 {
+  margin-block-start: 0;
+}
+.importNotice {
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid var(--accent);
+}
+.importEmpty {
+  padding-block: 1rem;
+  color: var(--ink-muted);
+}
+.importEmpty p {
+  margin: 0;
+}
+.importSteps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  list-style: none;
+  padding: 0;
+  gap: 0.5rem;
+  margin-block: 1.5rem;
+}
+.importSteps li {
+  padding-block: 0.6rem;
+  border-block-end: 2px solid var(--line);
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+.importSteps li[aria-current='step'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.importDisclosure {
+  border-block: 1px solid var(--line);
+  padding-block: 1rem;
+  margin-block: 1rem;
+}
+.importDisclosure summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-block-size: 2.75rem;
+  align-content: center;
+}
+.importReferences {
+  list-style: none;
+  padding: 0;
+}
+.importReferences li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.importMappings,
+.importSources,
+.importConsequences {
+  list-style: none;
+  padding: 0;
+  margin-block: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+.importMappings > li,
+.importSources > li,
+.importConsequences > li {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 4px);
+}
+.importMappings > li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 0.5rem;
+}
+.importMappings > li > div {
+  grid-column: 1;
+}
+.importMappings > li > div p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 0.35rem 0;
+}
+.importMappings > li > p {
+  display: grid;
+  gap: 0.25rem;
+  grid-column: 1;
+  margin: 0;
+}
+.importMappings > li > button {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.importMappings > li[data-resolved='true'] {
+  background: var(--surface-subtle);
+}
+@media (max-width: 40rem) {
+  .importMappings > li {
+    grid-template-columns: 1fr;
+  }
+  .importMappings > li > button {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+}
+
+.widePage {
+  padding: 0;
+}
+.widePanel {
+  inline-size: 100%;
+}
+.workspaceHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.6rem 1rem;
+  border-block-end: 1px solid var(--line);
+  background: var(--surface-raised);
+}
+.workspaceHeader .workspaceLabel {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.workspaceHeader {
+  min-block-size: 4rem;
+  padding: 0.65rem 1.5rem;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+.workspaceHeader .workspaceLabel {
+  font-size: 0.8rem;
+  font-weight: 500;
+  max-inline-size: 9rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 1023px) {
+  .workspaceHeader {
+    padding: 0.7rem 1rem;
+  }
+  .workspaceHeader .workspaceLabel {
+    margin-inline-start: auto;
+  }
+
+  .page {
+    padding-block: 1rem;
+  }
+}
+
+/* Shared settings and setup surfaces use the journal's compact visual scale. */
+.settingsPage {
+  min-inline-size: 0;
+}
+.settingsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.settingsCard {
+  min-inline-size: 0;
+  padding-block: 0.5rem;
+}
+:not(.settingsGrid) > .settingsCard + .settingsCard {
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--line);
+}
+.settingsCard h2 {
+  font-size: 1.1rem;
+  margin-block: 0 1rem;
+}
+.settingsCard h3 {
+  font-size: 1rem;
+}
+.settingsCard p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.settingsCard :where(p:not([role='alert'], [role='status'])) {
+  color: var(--ink-muted);
+}
+.settingsCard :where(label:not([class]):not(:has(input[type='checkbox'], input[type='radio']))) {
+  display: grid;
+  gap: 0.4rem;
+  margin-block-end: 1rem;
+  font-size: 0.875rem;
+}
+.settingsCard :where(fieldset) {
+  min-inline-size: 0;
+  padding: 0;
+  margin-block: 1rem;
+  border: 0;
+}
+.settingsCard :where(summary) {
+  padding-block: 0.5rem;
+  font-weight: 600;
+}
+.settingsCard .label {
+  font-size: 0.875rem;
+}
+.settingsCard .submit {
+  inline-size: auto;
+}
+.preferenceGroup {
+  margin-block-start: 1.25rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--line);
+}
+.preferenceChoice {
+  display: flex;
+  align-items: start;
+  gap: 0.65rem;
+  min-block-size: 2.75rem;
+  padding-block: 0.6rem;
+  font-size: 0.875rem;
+}
+.preferenceChoice input {
+  margin: 0.15rem 0 0;
+}
+.preferenceItem {
+  padding-block: 0.75rem;
+  border-block-start: 1px solid var(--line);
+}
+.preferenceItem .preferenceChoice {
+  font-weight: 600;
+}
+.preferenceItem p {
+  margin-block: 0;
+  padding-inline-start: 1.65rem;
+}
+@media (max-width: 1023px) {
+  .widePage {
+    padding-block-end: calc(5rem + env(safe-area-inset-bottom));
+  }
+  .settingsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.settingsCard > .tokenSection,
+.settingsCard > .importDraft,
+.settingsCard > fieldset > .accountStructure {
+  margin-block-start: 0;
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+.settingsCard > .tokenSection + .tokenSection {
+  margin-block-start: 1.5rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--line);
+}
+.settingsPage > .settingsCard + .settingsCard {
+  margin-block-start: 1rem;
+}
+
+.settingsCard > fieldset {
+  border: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+.settingsCard .accountList {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  align-items: start;
+}
+.settingsCard .accountStructure form,
+.settingsCard .importDraft {
+  max-inline-size: 48rem;
+}
+.settingsCard .accountItem {
+  font-size: 0.875rem;
+}
+.settingsCard .accountItem .summary {
+  gap: 0.4rem;
+}
+
+.settingsStack {
+  display: grid;
+  min-inline-size: 0;
+  gap: 1rem;
+}
+.settingsCard > section > h3:first-child {
+  margin-block-start: 0;
+}
+
+@media (max-width: 1023px) {
+  .widePage {
+    position: fixed;
+    inset: 0;
+    inset-block-start: var(--workspace-viewport-top, 0px);
+    inset-block-end: auto;
+    block-size: var(--workspace-viewport-height, 100dvh);
+    overflow: hidden;
+    padding-block-end: 0;
+  }
+  .widePanel {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    padding-block-end: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom));
+  }
+  .workspaceHeader {
+    flex: none;
+    flex-wrap: nowrap;
+    min-block-size: 4rem;
+    gap: 0.65rem;
+    padding: 0.5rem 1rem;
+  }
+  .workspaceHeader .workspaceLabel {
+    flex: 1;
+    min-inline-size: 0;
+    max-inline-size: none;
+    margin: 0;
+    font-size: 0.75rem;
+  }
+  .workspaceLabel bdi {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .workspaceContent {
+    scrollbar-gutter: stable;
+    flex: 1;
+    min-block-size: 0;
+    overflow: auto;
+    scroll-padding-block: 1rem;
+  }
+}
+
+/* Sibling of the scrolling content so the phone action never covers a journal row. */
+.mobileAction {
+  flex: none;
+  display: grid;
+  padding: 0.45rem max(1rem, env(safe-area-inset-right)) 0.45rem
+    max(1rem, env(safe-area-inset-left));
+  background: var(--surface-raised);
+  border-block-start: 1px solid var(--line);
+}
+
+/* Desktop sidebar and compact phone header share the same content width. */
+.submit {
+  font-weight: 600;
+}
+.input,
+.switcherSelect,
+.signOut {
+  border-radius: 8px;
+}
+@media (min-width: 1024px) {
+  .widePanel {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    min-block-size: 100vh;
+  }
+  .workspaceHeader {
+    position: sticky;
+    inset-block-start: 0;
+    block-size: 100vh;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0.25rem;
+    padding: 1.45rem 1rem;
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--line);
+    background: var(--surface);
+    overflow-y: auto;
+  }
+  .workspaceHeader .workspaceLabel {
+    order: 3;
+    margin: 0;
+    max-inline-size: none;
+    padding: 0.75rem 0.7rem 0.25rem;
+    font-size: 0.8125rem;
+    font-weight: 550;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .workspaceContent {
+    min-inline-size: 0;
+  }
+}
+:global(:root[data-appearance='dark']) .alert {
+  background: var(--expense-soft);
+}
+:global(:root[data-appearance='dark']) .submit:not(:disabled):hover {
+  background: var(--vt-accent-hover);
+}
+:global(:root[data-appearance='dark']) .submit:not(:disabled):active {
+  background: var(--vt-accent-pressed);
+}
+@media (min-width: 1024px) {
+  :global(:root[data-appearance='dark']) .workspaceHeader {
+    background: var(--vt-bg-sidebar);
+    border-color: var(--vt-border-subtle);
+  }
+}
+
+.workspaceContent {
+  background: var(--vt-bg-canvas, var(--surface-raised));
+  padding: 1rem;
+}
+.workspaceBody {
+  inline-size: 100%;
+  max-inline-size: 80rem;
+  min-inline-size: 0;
+  margin-inline: auto;
+}
+@media (min-width: 1024px) {
+  .workspaceContent {
+    padding: 1.65rem clamp(1.25rem, 2.4vw, 2.75rem) 2.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    align-items: safe center;
+    padding: max(0.65rem, env(safe-area-inset-top)) max(0.65rem, env(safe-area-inset-right))
+      max(1rem, env(safe-area-inset-bottom)) max(0.65rem, env(safe-area-inset-left));
+  }
+  .panel {
+    min-inline-size: 0;
+    padding: clamp(1rem, 5vw, 1.5rem);
+  }
+  .workspaceHeader {
+    min-block-size: 3.25rem;
+    padding-block: 0.25rem;
+    gap: 0.35rem;
+  }
+  .workspaceHeader .workspaceLabel {
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .workspaceContent {
+    scrollbar-gutter: auto;
+  }
+  .panel .actions :is(button, a),
+  .panel .scopeChoice {
+    min-block-size: 2.75rem;
+  }
+  .panel .actions a {
+    display: inline-flex;
+    align-items: center;
+  }
+  .panel .scopeChoice {
+    align-items: center;
+  }
+}

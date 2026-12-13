@@ -1,0 +1,10 @@
+# Opt in only for an owner-selected directory outside the checkout.
+services:
+  agent:
+    volumes:
+      - type: bind
+        source: ${VALTALLY_AGENT_SOURCE_DIR:?Select an external source directory}
+        target: /sources
+        read_only: true
+        bind:
+          create_host_path: false

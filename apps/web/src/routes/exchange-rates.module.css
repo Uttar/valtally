@@ -1,0 +1,200 @@
+.page {
+  display: grid;
+  gap: 1rem;
+}
+
+.page > p {
+  margin: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1.5rem;
+  padding-block: 0.5rem;
+}
+
+.toolbar .primaryCurrency {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+  flex: 1 1 32rem;
+  min-inline-size: 0;
+  max-inline-size: 44rem;
+  margin: 0;
+}
+
+.primaryCurrency > :first-child {
+  flex: 1 1 14rem;
+  min-inline-size: 0;
+}
+
+.primaryCurrency > button {
+  inline-size: auto;
+}
+
+.primaryCurrency > p,
+.primaryCurrency > [role='alert'] {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.toolbar > button {
+  margin-inline-start: auto;
+}
+
+.toolbar button,
+.rateForm :is(button, select, input) {
+  min-block-size: 2.75rem;
+}
+
+.viewport {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: auto;
+}
+
+.viewport:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.table th,
+.table td {
+  padding: 0.65rem 0.75rem;
+  border-block-end: 1px solid var(--line);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.table thead th {
+  background: var(--surface-subtle);
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.table tbody tr:last-child > * {
+  border-block-end: 0;
+}
+
+.table p {
+  margin: 0;
+}
+
+.quote {
+  min-inline-size: 12rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.provenance {
+  min-inline-size: 10rem;
+  color: var(--ink-muted);
+}
+
+.rateForm {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  min-inline-size: 24rem;
+}
+
+.rateForm > label,
+.rateForm > div {
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.rateForm > button {
+  grid-column: 2;
+  grid-row: 1;
+  inline-size: auto;
+  white-space: nowrap;
+}
+
+.rateForm > div,
+.rateForm > [role='alert'] {
+  grid-column: 1 / -1;
+}
+
+.visuallyHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 45rem) {
+  .toolbar .primaryCurrency {
+    inline-size: 100%;
+  }
+
+  .primaryCurrency > :first-child {
+    flex-basis: 100%;
+  }
+
+  .toolbar > button {
+    margin-inline-start: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .table,
+  .table tbody {
+    display: block;
+  }
+  .table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table tbody tr {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.85rem;
+    min-inline-size: 0;
+  }
+  .table tbody tr + tr {
+    border-block-start: 1px solid var(--line);
+  }
+  .table tbody :is(th, td) {
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+  }
+  .table td:empty {
+    display: none;
+  }
+  .rateForm {
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+    margin-block-start: 0.35rem;
+  }
+  .rateForm > button {
+    grid-area: auto;
+    justify-self: start;
+    white-space: normal;
+  }
+  .rateForm .visuallyHidden {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    clip-path: none;
+    white-space: normal;
+    color: var(--ink-muted);
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@valtally/agent",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@sinclair/typebox": "0.34.52"
+  }
+}

@@ -1,0 +1,43 @@
+# Generic example: replace image and configuration references before applying.
+# Reuse the serve deployment's complete environment and any key-file mounts.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: valtally-rates-refresh
+spec:
+  schedule: '*/15 * * * *'
+  timeZone: Etc/UTC
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 600
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      activeDeadlineSeconds: 360
+      backoffLimit: 0
+      template:
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          containers:
+            - name: rates
+              image: example.invalid/valtally:REPLACE_WITH_PINNED_RELEASE
+              args: ['rates-refresh']
+              envFrom:
+                - configMapRef:
+                    name: valtally-application
+                - secretRef:
+                    name: valtally-runtime
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 128Mi
+                limits:
+                  cpu: '1'
+                  memory: 512Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                runAsNonRoot: true
+                capabilities:
+                  drop: ['ALL']

@@ -1,0 +1,535 @@
+.overview {
+  display: grid;
+  gap: 1.125rem;
+  min-inline-size: 0;
+  color: var(--ink);
+}
+.overview h2 {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.overview p {
+  margin-block: 0.5rem;
+}
+.overview small {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+.overview button,
+.overview input,
+.overview a,
+.overview summary {
+  font: inherit;
+}
+.overview button,
+.overview input {
+  color: var(--ink);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-block-size: 2.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.overview button,
+.overview summary {
+  cursor: pointer;
+}
+.overview button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.overview a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+.overview a,
+.overview summary {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+}
+.overview :is(button, a, input, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.overview > [data-page-heading] {
+  margin-block-end: 0;
+}
+.overview > [data-page-heading] p {
+  margin: 0;
+}
+.overview > [data-page-heading] > :first-child {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.15rem;
+}
+.overview button.primary {
+  padding-inline: 1.15rem;
+  border-radius: calc(var(--radius) - 4px);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+.column {
+  align-content: start;
+  display: grid;
+  min-inline-size: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+.card {
+  min-inline-size: 0;
+}
+.card + .card:not(.monthly),
+.overview > .card,
+.attention {
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--line);
+}
+.cardHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-block-end: 0.6rem;
+}
+.cardHeading a {
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.accountArrow::after {
+  content: '→';
+}
+.cardHeading a:hover {
+  text-decoration: underline;
+}
+/* Keep the current total distinct from the period flows and the optional time series. */
+.capital {
+  --ink: var(--balance-ink);
+  --ink-muted: var(--balance-muted);
+  --surface: var(--balance-surface);
+  --surface-raised: var(--balance-raised);
+  --surface-subtle: var(--balance-selected);
+  --accent: var(--balance-accent);
+  --line: color-mix(in srgb, var(--ink) 24%, transparent);
+  --focus: var(--balance-accent);
+  padding: 1rem clamp(1rem, 2vw, 1.5rem) 0.5rem;
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--surface);
+}
+.capital .cardHeading h2 {
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.capital > p {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+.capital .cardHeading {
+  margin-block-end: 0.25rem;
+}
+.capital details {
+  margin-block-start: 1rem;
+  border-block-start: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.capital summary {
+  gap: 0.6rem;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  list-style: none;
+}
+.capital summary::-webkit-details-marker {
+  display: none;
+}
+.capital summary::after {
+  content: '';
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.capital details[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+.heroAmount {
+  font-size: clamp(1.85rem, 3.2vw, 3rem);
+  letter-spacing: -0.045em;
+  font-weight: 520;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.muted {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+.periods {
+  display: flex;
+  gap: 0.35rem;
+  margin-block: 0.8rem 0.2rem;
+}
+.periods button {
+  min-inline-size: 2.75rem;
+  background: transparent;
+  border-color: transparent;
+}
+.periods button[aria-pressed='true'] {
+  background: var(--surface-subtle);
+  border-color: var(--line);
+  color: var(--ink);
+  font-weight: 650;
+}
+.history {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-block-size: 8.5rem;
+  flex: 1;
+  text-align: center;
+  color: var(--ink-muted);
+  border-block: 1px solid var(--line);
+  margin-block: 0.5rem;
+}
+.monthPicker {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  max-inline-size: 100%;
+}
+.monthPicker button {
+  padding-inline: 0.5rem;
+  min-inline-size: 2.75rem;
+  font-size: 1.25rem;
+}
+.monthPicker > [data-date-field] {
+  flex: 1;
+  min-inline-size: 0;
+  max-inline-size: 9.5rem;
+}
+.monthPicker > [data-date-field] input {
+  min-inline-size: 0;
+  max-inline-size: 9.5rem;
+  inline-size: 100%;
+  font-size: 0.875rem;
+}
+.overview button.flow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.65rem 0.75rem;
+  inline-size: 100%;
+  text-align: start;
+  padding: 0.85rem 0;
+  border: 0;
+  background: transparent;
+}
+.flow strong,
+.net strong,
+.categories strong,
+.payments strong,
+.operationAmount {
+  font-variant-numeric: tabular-nums;
+}
+.track {
+  display: block;
+  grid-column: 1 / -1;
+  block-size: 0.4rem;
+  border-radius: 2px;
+  background: var(--surface-subtle, var(--surface));
+  overflow: hidden;
+}
+.track > span {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--chart-1, var(--accent));
+}
+.track > span[data-kind='income'] {
+  background: var(--income);
+}
+.track > span[data-kind='expense'] {
+  background: var(--chart-2);
+}
+.overview .flow,
+.overview .recent button,
+.overview .categories button {
+  box-shadow: none;
+}
+.monthly .net {
+  padding-block: 1.2rem 0.5rem;
+  font-weight: 550;
+}
+.monthly .net strong {
+  font-size: 1.25rem;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+}
+
+.net {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding-block: 1rem;
+  margin-block-start: 0.5rem;
+  border-block-start: 1px solid var(--line);
+}
+.net > span > strong {
+  display: block;
+  text-align: end;
+}
+.categories,
+.payments,
+.recent {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.categories li + li {
+  margin-block-start: 0.35rem;
+}
+.categories button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 0.5rem 0.75rem;
+  inline-size: 100%;
+  text-align: start;
+  border: 0;
+  padding: 0.55rem 0;
+  background: transparent;
+}
+.categories strong {
+  text-align: end;
+}
+.share {
+  min-inline-size: 3rem;
+  text-align: end;
+}
+.payments li + li,
+.recent li + li {
+  border-block-start: 1px solid var(--line);
+}
+.payments a {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+  gap: 0.5rem 1rem;
+  padding-block: 0.75rem;
+  text-decoration: none;
+  color: var(--ink);
+  inline-size: 100%;
+}
+.payments time,
+.recent time {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+.payments a > strong {
+  text-align: end;
+}
+.overview .textButton {
+  border: 0;
+  color: var(--accent);
+  background: transparent;
+}
+.recent button {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 2fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.8rem 0;
+  inline-size: 100%;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  text-align: start;
+}
+.operationAmount {
+  text-align: end;
+}
+.operationAmount strong {
+  display: block;
+}
+.overview :is(.categories button, .flow, .recent button, .payments a):hover {
+  background: var(--surface-subtle);
+}
+.notice {
+  margin-block-start: 0.75rem;
+  padding-inline-start: 0.8rem;
+  border-inline-start: 3px solid var(--ink-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.attention p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+.onboarding {
+  padding-block: 1rem;
+  border-block: 1px solid var(--line);
+}
+.onboarding a + a {
+  margin-inline-start: 1.5rem;
+}
+.state {
+  display: grid;
+  align-content: center;
+  min-block-size: 3rem;
+  text-align: start;
+  color: var(--ink-muted);
+}
+.skeleton {
+  display: grid;
+  align-content: center;
+  min-block-size: 14rem;
+  gap: 1rem;
+}
+.skeleton span {
+  display: block;
+  block-size: 1.5rem;
+  background: var(--surface-subtle, var(--line));
+  border-radius: 6px;
+}
+.skeleton span:nth-child(2) {
+  inline-size: 70%;
+  block-size: 3rem;
+}
+@media (max-width: 1050px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .column + .column {
+    border-block-start: 1px solid var(--line);
+    padding-block-start: 1rem;
+  }
+}
+@media (max-width: 600px) {
+  .overview,
+  .grid {
+    gap: 1rem;
+  }
+  .overview h2 {
+    font-size: 1rem;
+  }
+  .cardHeading {
+    gap: 0.25rem 0.5rem;
+  }
+  .capital .cardHeading h2,
+  .capital .cardHeading a {
+    font-size: 0.825rem;
+  }
+  .monthPicker {
+    inline-size: 100%;
+  }
+  .monthPicker > [data-date-field] {
+    max-inline-size: none;
+  }
+  .monthPicker > [data-date-field] input {
+    flex: 1;
+    max-inline-size: none;
+  }
+  .categories button {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .categories .share {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .categories .track {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+  }
+  .payments a {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .payments time {
+    grid-column: 1 / -1;
+  }
+  .recent button {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .recent time {
+    grid-column: 1 / -1;
+  }
+  .recent button > span:nth-child(3) {
+    grid-column: 1;
+  }
+  .operationAmount {
+    grid-column: 2;
+    grid-row: 2 / 4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overview * {
+    scroll-behavior: auto;
+    transition: none;
+    animation: none;
+  }
+}
+
+.capitalHistory {
+  display: grid;
+  gap: 0.5rem;
+  min-inline-size: 0;
+}
+.capitalChart {
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+}
+.capitalChart circle:focus-visible {
+  outline: 3px solid var(--focus);
+}
+.chartScale {
+  display: grid;
+  gap: 0.25rem;
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.chartDates {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+}
+.capitalHistory label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.capitalHistory select {
+  min-block-size: 2.75rem;
+  max-inline-size: 100%;
+}
+.capitalHistory output {
+  min-block-size: 2rem;
+  font-variant-numeric: tabular-nums;
+}

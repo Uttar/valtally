@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "status": "snapshot",
+  "grading_model": "Final repository and runtime outcomes, independent of command sequence",
+  "cases": [
+    {
+      "id": "m0-database-migration",
+      "family": "database-migration",
+      "synthetic_fixture": true,
+      "outcome": "A forward schema change stays migration-gated and fails closed on unknown or partial state.",
+      "graders": [
+        "format",
+        "lint",
+        "typecheck",
+        "unit",
+        "architecture",
+        "integration",
+        "compose",
+        "reproducible",
+        "clean-tree"
+      ]
+    },
+    {
+      "id": "m0-api-backed-flow",
+      "family": "api-backed-flow",
+      "synthetic_fixture": true,
+      "outcome": "An additive owner-session flow keeps runtime schemas, OpenAPI, generated client, server, and browser behavior synchronized.",
+      "graders": [
+        "format",
+        "lint",
+        "typecheck",
+        "unit",
+        "contract",
+        "integration",
+        "browser",
+        "compose",
+        "supply-chain",
+        "reproducible",
+        "clean-tree"
+      ]
+    },
+    {
+      "id": "m0-localized-ui-flow",
+      "family": "localized-ui-flow",
+      "synthetic_fixture": true,
+      "outcome": "A locale-aware onboarding change preserves form state and complete production and pseudo catalogs in a real browser.",
+      "graders": [
+        "format",
+        "lint",
+        "typecheck",
+        "unit",
+        "contract",
+        "i18n",
+        "browser",
+        "metrics",
+        "reproducible",
+        "clean-tree"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,481 @@
+.workspace {
+  min-inline-size: 0;
+}
+.panel header,
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.workspace h2 {
+  font-size: 1.15rem;
+  margin-block: 0 0.75rem;
+}
+.toolbar {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-block: 1rem;
+}
+.periodToolbar > [role='group'] {
+  display: flex;
+  gap: 0.4rem;
+}
+.workspace label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-block: 0.6rem;
+}
+.workspace form.panel {
+  max-inline-size: 44rem;
+}
+.workspace fieldset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  border: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+.workspace input,
+.workspace select {
+  max-inline-size: 100%;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 1rem;
+  margin-block: 1rem;
+}
+.panel {
+  padding-block: 1.25rem;
+  border-block-start: 1px solid var(--line);
+  min-inline-size: 0;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.metrics dt {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+.metrics dd {
+  margin: 0.4rem 0;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.workspace progress {
+  inline-size: 100%;
+  block-size: 0.65rem;
+  accent-color: var(--accent);
+}
+.panel[data-status='over'] progress {
+  accent-color: var(--danger);
+}
+.panel[data-status='warning'] progress {
+  accent-color: var(--chart-4);
+}
+.workspace table {
+  inline-size: 100%;
+  text-align: start;
+  border-collapse: collapse;
+}
+.workspace th,
+.workspace td {
+  padding-block: 0.5rem;
+  text-align: start;
+}
+.copyRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-block: 0.5rem;
+}
+@media (max-width: 480px) {
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+  .metrics div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: baseline;
+  }
+}
+
+.workspace {
+  display: grid;
+  gap: 1.25rem;
+}
+.workspace button,
+.workspace select,
+.workspace input {
+  min-block-size: 2.75rem;
+}
+.workspace :is(button, select, input, summary):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.workspace [aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.muted,
+.workspace small {
+  color: var(--ink-muted);
+}
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-block: 1.25rem;
+  gap: 1.5rem;
+  border-block: 1px solid var(--line);
+}
+.summary > div {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  min-inline-size: 0;
+}
+.summary > div + div {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: 1.5rem;
+}
+.summary strong {
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  font-weight: 580;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.workspace [data-over='true'] {
+  color: var(--danger);
+}
+.budgetRow summary {
+  cursor: pointer;
+}
+.chartHeading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.monthChartLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.32fr);
+  gap: 1.5rem;
+}
+.monthChart {
+  min-inline-size: 0;
+}
+.monthChart svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+.monthChart output {
+  display: block;
+  min-block-size: 3rem;
+  font-variant-numeric: tabular-nums;
+}
+.chartDates {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+.legend span::before {
+  content: '';
+  display: inline-block;
+  inline-size: 1rem;
+  block-size: 0.2rem;
+  background: var(--ink-muted);
+  margin-inline-end: 0.4rem;
+  vertical-align: middle;
+}
+.legend span:first-child::before {
+  background: var(--accent);
+}
+.track {
+  display: block;
+  position: relative;
+  block-size: 0.5rem;
+  background: var(--surface-subtle);
+  border-radius: 1rem;
+  margin-block: 0.55rem;
+}
+.track > span {
+  display: block;
+  block-size: 100%;
+  background: var(--accent);
+  border-radius: inherit;
+}
+.track > span[data-over='true'] {
+  background: var(--danger);
+}
+.track i {
+  position: absolute;
+  inset-block-start: -0.25rem;
+  block-size: 1rem;
+  border-inline-start: 2px solid var(--ink-muted);
+}
+.paceSummary {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: 1.25rem;
+}
+.paceSummary p {
+  font-size: 0.875rem;
+}
+.chartScroll {
+  overflow-x: auto;
+  margin-block: 1rem;
+}
+.yearChart {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(2.75rem, 1fr));
+  gap: 0.3rem;
+  min-inline-size: 38rem;
+}
+.yearChart button {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.35rem;
+  font-size: 0.8125rem;
+  background: transparent;
+  border: 1px solid transparent;
+}
+.yearBars {
+  position: relative;
+  display: block;
+  block-size: 11rem;
+}
+.yearBars > span {
+  position: absolute;
+  inline-size: 34%;
+  min-block-size: 1px;
+  background: var(--ink-muted);
+  inset-inline-start: 12%;
+}
+.yearBars > span[data-kind='actual'] {
+  inset-inline-start: 52%;
+  background: var(--accent);
+}
+.yearBars > span[data-over='true'] {
+  background: var(--danger);
+}
+.zeroLine {
+  position: absolute;
+  inset-inline: 0;
+  border-block-start: 1px solid var(--line);
+}
+.budgetList {
+  border-block-end: 1px solid var(--line);
+}
+.listHead,
+.budgetRow > summary {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1.25fr) minmax(8rem, 1fr) minmax(10rem, 1.25fr) minmax(
+      8rem,
+      1fr
+    );
+  gap: 1.25rem;
+  padding: 1.1rem 1.25rem;
+  align-items: center;
+}
+.listHead {
+  color: var(--ink-muted);
+  background: var(--surface-subtle);
+  font-size: 0.8125rem;
+}
+.budgetRow + .budgetRow,
+.rowDetails {
+  border-block-start: 1px solid var(--line);
+}
+.budgetRow[open] {
+  background: var(--surface-subtle);
+}
+.budgetRow summary:hover {
+  background: var(--surface-subtle);
+}
+.budgetName,
+.listMoney {
+  display: grid;
+  gap: 0.3rem;
+  min-inline-size: 0;
+}
+.listMoney {
+  font-variant-numeric: tabular-nums;
+}
+.listMoney:last-child {
+  text-align: end;
+}
+.budgetRow small {
+  display: block;
+  font-size: 0.8125rem;
+}
+.rowDetails {
+  padding: 1rem 1.25rem;
+}
+.rowDetails ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding-inline-start: 1.25rem;
+}
+.loading {
+  min-block-size: 20rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-subtle);
+  padding: 1.5rem;
+}
+@media (max-width: 900px) {
+  .monthChartLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .paceSummary {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+    border-block-start: 1px solid var(--line);
+  }
+  .listHead {
+    display: none;
+  }
+  .budgetRow > summary {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .budgetRow summary > :nth-child(3) {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+}
+@media (max-width: 600px) {
+  .summary {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 1rem;
+    gap: 0.6rem;
+  }
+  .summary > div {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.2rem 0.6rem;
+  }
+  .summary small {
+    grid-column: 1 / -1;
+  }
+  .summary strong {
+    font-size: 1.1rem;
+  }
+  .summary > div + div {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+    border-block-start: 1px solid var(--line);
+    padding-block-start: 0.6rem;
+  }
+  .listMoney:last-child {
+    text-align: start;
+  }
+}
+
+.legend > span[data-kind='plan']::before {
+  background: var(--ink-muted);
+}
+.legend > span[data-kind='actual']::before {
+  background: var(--accent);
+}
+.legend > span[data-kind='over']::before {
+  background: var(--danger);
+}
+.workspace {
+  max-inline-size: 1440px;
+}
+.workspace .primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.workspace > .toolbar,
+.workspace > p {
+  margin-block: 0;
+}
+
+.yearChart button > span:last-child {
+  display: grid;
+  gap: 4px;
+}
+
+.workspace fieldset > *,
+.workspace form label {
+  margin-block: 0;
+}
+.workspace fieldset > p {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.workspace form label {
+  align-items: flex-start;
+}
+
+.mobileLabel {
+  display: none;
+}
+@media (max-width: 900px) {
+  .budgetName {
+    grid-column: 1 / -1;
+  }
+  .mobileLabel {
+    display: block;
+    color: var(--ink-muted);
+    font-size: 0.8125rem;
+  }
+  .budgetRow .listMoney {
+    text-align: start;
+  }
+  .budgetRow .listMoney:last-child small {
+    order: -1;
+  }
+}
+@media (max-width: 600px) {
+  .workspace .periodToolbar {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
+    align-items: end;
+    gap: 0.4rem;
+  }
+  .periodToolbar > [role='group'],
+  .periodToolbar > .muted {
+    grid-column: 1 / -1;
+  }
+  .periodToolbar > div {
+    min-inline-size: 0;
+  }
+  .periodToolbar > button {
+    padding-inline: 0.25rem;
+  }
+}
+.summary > div:only-child {
+  grid-column: 1 / -1;
+}
+@media (max-width: 600px) {
+  .summary > div > span + strong + span {
+    grid-column: 1 / -1;
+  }
+}

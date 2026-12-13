@@ -1,0 +1,36 @@
+.superpowers/
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local developer indexes and generated architecture evidence; never commit payloads.
+.codegraph/
+.codegraph-*/
+docs/architecture/.generated/
+
+# The operator's real configuration, under every supported dotenv name and at any
+# depth. docs/operations/configuration.md explains how it is derived from
+# .env.example, which stays tracked and has empty password fields.
+.env
+.env.*
+*.env
+!.env.example
+
+# Created by scripts/verify.sh inside the pinned Node 24 toolchain container.
+.container-home/
+
+# BB agent IDE thread storage (chat artifacts, notes, temporary files).
+.bb/
+.agent-work/
+
+# Local IDE and per-machine agent entry point.
+.idea/
+/CLAUDE.md
+
+# BB sections live in the parent workspace, never in product source.
+/UI/
+/gcloud/
+/payments/
+/admin_dashboard/
+/skill/
+/perf_tests/

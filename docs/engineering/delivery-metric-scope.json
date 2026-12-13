@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "workspace_manifests": [
+    "package.json",
+    "apps/server/package.json",
+    "apps/web/package.json",
+    "tools/development/package.json",
+    "examples/plugins/account-summary/package.json",
+    "examples/plugins/journal-shortcuts/package.json",
+    "apps/agent/package.json"
+  ],
+  "non_runtime_workspaces": [
+    "tools/development/package.json",
+    "examples/plugins/account-summary/package.json",
+    "examples/plugins/journal-shortcuts/package.json"
+  ],
+  "non_runtime_files": [
+    "scripts/trivy-image-secret-exceptions.json",
+    "scripts/vendor-service-catalog.py"
+  ],
+  "unmeasured_source_roots": ["apps/web/src/api/generated", "apps/server/src/ledger/catalog"],
+  "bundle_asset_extensions": [".css", ".html", ".js", ".mjs", ".png", ".svg", ".txt", ".woff2"],
+  "modules": [
+    {
+      "name": "server",
+      "source_roots": ["apps/server/src", "apps/server/scripts", "apps/server/migrations"],
+      "source_files": [],
+      "entry_points": ["apps/server/src/main.ts", "apps/server/scripts/emit-openapi.js"]
+    },
+    {
+      "name": "web",
+      "source_roots": ["apps/web/src"],
+      "source_files": ["apps/web/public/appearance.js"],
+      "entry_points": [
+        "apps/web/src/main.tsx",
+        "apps/web/src/i18n/lazy-catalog-output.ts",
+        "apps/web/public/appearance.js"
+      ]
+    },
+    {
+      "name": "delivery",
+      "source_roots": ["scripts", "docker/postgres"],
+      "source_files": [
+        "apps/web/orval.config.ts",
+        "apps/web/playwright.config.ts",
+        "apps/web/vite.config.ts",
+        "eslint.config.js",
+        "vitest.config.ts"
+      ],
+      "entry_points": [
+        "apps/web/orval.config.ts",
+        "apps/web/playwright.config.ts",
+        "apps/web/vite.config.ts",
+        "docker/postgres/initdb.sh",
+        "eslint.config.js",
+        "scripts/verify-delivery-quality.js",
+        "scripts/verify-harness-lib.sh",
+        "scripts/verify-tenancy-conformance.js",
+        "scripts/verify.sh",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "name": "agent",
+      "source_roots": ["apps/agent/src/valtally/scripts", "apps/agent/scripts"],
+      "source_files": [],
+      "entry_points": [
+        "apps/agent/src/valtally/scripts/helper.ts",
+        "apps/agent/scripts/generate-validators.js"
+      ]
+    }
+  ]
+}

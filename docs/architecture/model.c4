@@ -1,0 +1,224 @@
+specification {
+  color purple #7c3aed
+  color cyan #0891b2
+  element person { style { shape person; color gray } }
+  element system { style { color primary } }
+  element app { style { shape browser; color secondary } }
+  element module
+  element component
+  element database { style { shape storage; color gray } }
+}
+
+model {
+  owner = person 'Owner' 'Reviews consequences and confirms writes'
+  agent = person 'Authorized API agent' 'Uses OAuth or self-hosted PAT MCP and the space-scoped helper; cannot delegate credentials'
+  history = system 'Selected history' 'Read-only source; never part of this atlas' {
+    style { color muted }
+  }
+  prices = system 'Public reference prices' 'Daily Google Finance fiat with Frankfurter fallback; CoinGecko crypto; public instrument identities'
+  identity = system 'Hosted identity provider' 'Optional Keycloak deployment: email lifecycle, Google broker and account console; independent identity database'
+  stripe = system 'Stripe sandbox' 'Hosts test Checkout, subscriptions and Customer Portal; no live payments enabled'
+  paymentDemo = app 'SaaS payment demo' 'Operator-started loopback Checkout helper; fixed EUR 1.00, verified status and signed webhook observation; no product data or entitlements'
+  paymentDemo -> stripe 'Creates test Checkout and reads status; verifies signed events'
+  valtally = system 'Valtally' 'Local-first personal accounting' {
+    description '''
+      Implemented modular backend and PWA, not independently deployed microservices.
+      Exact per-asset balances; immutable journal revisions; explicit write confirmation.
+      This is an authored explanation, not a substitute for executable checks.
+      Start with the Containers view, then Backend owners, then Ledger detail.
+    '''
+    link ./evidence/provenance.html 'Build and source revision'
+    pwa = app 'PWA' 'Browse, preview, confirm and refresh' {
+      technology 'React / Vite / FormatJS'
+      link ./evidence/quick-entry.html 'Confirmed entry source'
+      link ./evidence/workspace-ui.html 'Journal workspace source'
+    }
+    helper = app 'API helper' 'Docker or installed Linux CLI; credentials and receipts remain outside model context' {
+      technology 'TypeScript / HTTP API'
+      description 'Optional Docker service on macOS/Linux has a private tmpfs socket, automatic console-issued short-lived credentials or explicit manual PAT input and read-only selected source mount; no database or application-secret mounts. Parses selected EasyFinance or explicitly profiled CSV/TSV locally. Pins source bytes and interpretation at startup; sends normalized candidates to Ingestion.'
+      link ./evidence/helper.html 'Runtime helper source'
+    }
+    backend = module 'Backend' 'One application; explicit domain ownership' {
+      technology 'Fastify / TypeBox / Kysely'
+      link ./evidence/http.html 'HTTP handlers'
+      link ./evidence/openapi.html 'Generated API contract'
+      http = component 'HTTP boundary' 'Shared tenant principal execution, schemas, early CSRF and scope checks' {
+        description 'Optional browser-only feedback accepts bounded explicit text and PNG/JPEG bytes under session/origin/CSRF checks. The trusted identity adapter delivers to an operator-fixed email address. No domain writes or automatic financial diagnostics; process-local delivery backpressure.'
+        style { color gray }
+        link ./evidence/http.html 'API handlers'
+        link ./evidence/security.html 'Origin and CSRF rules'
+        link ./evidence/principal.html 'Shared principal and transaction boundary'
+      }
+      plugins = module 'Plugin host' 'Trusted packages; account activation and live administrative admission' {
+        style { color gray }
+        description 'SDK 1 manifests contribute scoped routes, browser surfaces or both. The catalog supplies defaults for HTTP and jobs. File imports and property management use independent switches. Recorded valuations remain in net worth. Requests resolve Pro, account allowlist and activation from authenticated session or PAT owner; local plugin routes also require space membership. Global factory lifecycle is independent of account switches. No sandbox or SaaS provisioning is implied.'
+        link ./evidence/plugin-host.html 'Plugin host'
+        link ./evidence/plugin-preferences.html 'Account activation and audit'
+      }
+      mcp = module 'MCP' 'Explicit user API tools, request-bound delegation and private previews' {
+        description 'Hosted Keycloak verifies bearer identity and live token status. Self-hosted instances use local session consent, PKCE and hashed rotating OAuth credentials or exact-scoped PATs; one configured origin enables local MCP without a hosted identity provider. Access grants bind actor, client, issuer, space and rights; PAT surrogates only isolate previews and never grant authority. MCP owns private immutable preview commands and receipts, unchanged import-preview renewal and atomic correction-batch handles; Ledger owns postings and atomic replay. Hosted skill and ChatGPT package share the workflow. No generic HTTP or SQL tool.'
+      }
+      access = module 'Access' 'Users, sessions, PATs and financial spaces' {
+        description 'Owns encrypted installation-wide integration settings and minimized atomic audit, guarded by live hosted operator or local instance-owner authority; trusted adapters resolve saved revisions before provider work. Owns confirmed session-only account erasure, shared-space ownership transfer, anonymous departed actor references and durable optional provider-erasure retries. Only sole-owned tenant roots cascade away; ordinary immutable Ledger history remains protected. Live actor locks prevent late credentials and provider-authoritative billing checks block active or uncertain payments. Owns local owner bootstrap, actors, sessions, PATs, owner-only email invitations and editor memberships with space RLS and atomic Access audit/outbox, per-actor space provisioning and optional sandbox Free/Pro billing with actor RLS and atomic audit/outbox. Separate complimentary Pro grants combine with paid entitlement. Operator-configurable plugin policies and actor allowlists protect HTTP, inventory, bundles and background work; defaults are preserved. Versioned mutations commit with minimized operator access audit. New-space provisioning calls Ledger to create the localized category template in the same transaction. Optional operator-installed identity adapter uses issuer/subject mapping and signed backchannel logout. Hosted deployments manage the provider lifecycle. Optional SMTP sends fixed invitation notices after durable commit; acceptance requires a fresh verified email claim and keeps issuer/subject identity. Existing local owner records remain independent. Optional SaaS operator access checks a live operator role and recent identity confirmation (configurable mandatory OTP), joins identity profiles to Access metadata and aggregate usage from Ledger/Ingestion under member-space and actor RLS, then appends an operator-read audit. Exact ID/email lookup loads one profile without directory enumeration. Access stores all-human-account aggregate counts and timestamps in operator_statistics; only explicit refresh computes bounded RLS batches, deduplicates owned spaces and atomically replaces the snapshot with audit. Failed/superseded refreshes retain the previous snapshot; reads never recalculate. No financial values, descriptions or credentials are exposed; shared-space totals are not personal activity.'
+        style { color blue }
+        link ./evidence/access.html 'Access service'
+      }
+      assets = module 'Assets' 'Currency catalog, asset identity, scale, presentation, system/custom rates and shared daily market catalogue, immutable historical observations and rate versions with exact date valuation, Google/Frankfurter fiat and CoinGecko crypto collected by bounded daily jobs' {
+        style { color amber }
+        link ./evidence/assets.html 'Assets service'
+      }
+      debts = module 'Debts' 'Dedicated receivable and liability account tracking' {
+        style { color amber }
+        description 'Owns only counterparty, due date, note and one-account-per-debt mapping with space RLS. Calls Ledger to create dedicated accounts and initial transfers atomically with metadata/result/audit/outbox. Legacy metadata-only creation remains supported. Existing account linking creates no postings. Reads current Ledger increases/decreases; cash movement and corrections reuse normal transfers and journal revisions. Deletion tombstones the card and delegates all current account activity, including an opening, to Ledger in one version-checked transaction; Ledger archives the account and preserves immutable history. No interest or reminders.'
+      }
+      calendar = module 'Calendar' 'One-off and recurring payment plans' {
+        style { color amber }
+        description 'Owns immutable exact schedule templates and unique occurrence links with space RLS. Editing unprocessed payments atomically archives the version-checked source and inserts a successor, preserving processed history and an unchanged recurrence anchor. Explicit automatic authority is processed by a bounded in-process worker in the space timezone; disabled plugin suspends processing. Confirm/skip/stop share the Ledger lock and atomic result/audit/outbox transaction. Only Ledger posts financial entries. No bank payment initiation.'
+      }
+      budgeting = module 'Budgeting' 'Bundled monthly category budgets; immutable member snapshots and exact current execution' {
+        style { color amber }
+        description 'Owns budget allocations and membership. Planning changes share the Ledger lock, idempotent result, audit and outbox transaction. Reads current category postings through Ledger. Foreign-asset valuation is explicitly incomplete until historical valuation is available. No postings or rollover are created.'
+      }
+      ledger = module 'Ledger' 'Only owner that creates postings' {
+        style { color green }
+        description '''
+          Owns space-specific custom providers, named service instances, wallets, public address/card references, accounts, household people and joint ownership, configurable single-choice fields/options, four-level categories (two-level signup defaults), tags, entries, immutable revisions, optional transaction items and category postings. Household people grant no login authority; optional participant attribution and field values belong to revisions, independently of current account ownership.
+          Domain producers use one validated batch writer for entries, revisions, postings and checked current-pointer advancement. Read-only units share the Ledger lock; composed writers take the exclusive lock first. Only the current non-deleted balanced revision affects finances.
+          Unused user-account identities support atomic wallet/currency correction and logical deletion; retained history and business links block both, including actor-private bank links inspected through a context-bound minimized predicate. Tombstones retain audit/replay identities and cannot receive new business references.
+          Quantities cross boundaries as decimal strings and are stored as atomic integers.
+        '''
+        link ./evidence/transactions.html 'Transaction implementation'
+        link ./evidence/ledger-writer.html 'Shared persistence and invariants'
+        link ./evidence/ledger-tests.html 'PostgreSQL behavior checks'
+        reference = component 'Services / wallets / accounts / references' 'Bundled provider catalog and local icons; space-owned custom providers and named instances; containers never hold additional balances' {
+          style { color green }
+          description 'Account creation uses the existing Accounts check-and-act entry point. Access supplies a GDP membership proof for the exact branded actor, space and transaction; Ledger persistence requires it before execution or replay. Runtime scopes, tenant context, RLS and locks remain authoritative.'
+          link ./evidence/accounts.html 'Accounts service'
+          link ./evidence/account-creation.html 'Proof-demanding account persistence'
+          link ./evidence/account-membership.html 'Access membership proof'
+          link ./evidence/structure.html 'Service and wallet configuration'
+          link ./evidence/structure-schema.html 'Additive structure migration'
+        }
+        transactions = component 'Expense / income' 'Preview, validate and commit balanced postings' {
+          style { color green }
+          link ./evidence/transactions.html 'Preview and commit source'
+          link ./evidence/amounts.html 'Exact amount arithmetic'
+        }
+        corrections = component 'Corrections / transfers' 'New snapshots; stable logical identity' {
+          style { color green }
+          link ./evidence/corrections.html 'Edit / delete / restore source'
+          link ./evidence/transfers.html 'Same-asset / FX transfer source'
+          link ./evidence/correction-schema.html 'Revision schema migration'
+        }
+        reads = component 'Journal / balances / reports' 'Current-only reads; bounded filters and per-unit aggregates' {
+          style { color green }
+          link ./evidence/journal.html 'Journal and balance source'
+          link ./evidence/workspace.html 'Filtered journal source'
+          link ./evidence/period-reports.html 'Per-unit report calculations'
+        }
+      }
+      ingestion = module 'Ingestion' 'Shared bank/crypto review coordination, asset bindings and grouped principal/swap/fee decisions; Staging, source identity, bank provider credentials and atomic promotion' {
+        style { color purple }
+        description 'Owns expiring immutable import sessions, reusable approved bindings, staging, source links and compact current-result verification through Ledger reads, plus owner-scoped encrypted BYO bank provider credentials. Provider configuration, bank connections and mapped Ledger accounts are separate identities; Enable Banking uses fixed direct HTTPS calls for browser-bound authorization and exact bank balance snapshots, separate from Ledger finance. Account mapping precedes loading; persisted daily-default schedules stage resumable pages and balances through an actor-scoped in-process worker for local and federated accounts with leases, plugin suspension and bounded failure backoff. The journal owns confirmation, deterministic personal-history/dictionary category suggestions and sequential revision-safe bulk metadata changes; account badges compare booked bank snapshots with exact current Ledger balances. Bank history uses explicit account/category/transfer review and reserved Ledger batches, or provenance-only links to current exact-matching journal revisions; pending rows have no posting effect. Stable provider source links and explicit exclusions commit atomically with each confirmed batch. Calls Assets/Ledger owners; never writes their tables directly. Replaying original history does not undo later corrections. CryptoDataProvider adapters normalize DeBank and CCXT observations into actor/space-isolated cached snapshots and stable paged history; CoinGecko provides independent asset metadata/prices. Durable checkpoints preserve partial source progress and selected UTC ranges without advancing regular history coverage. Optional on-demand verified TRON-USDT/Solana-USDC sender enrichment uses fixed mainnet providers and separate actor-owned revision caches that cascade with source history. Explicit confirmed fee-free KuCoin funding review maps source assets and account/type selections, calls reserved Ledger import batches and retains stable reconnect-independent source provenance; provider adapters never write Ledger tables. The inert ReceiptOcrProvider boundary prepares PaddleOCR text/layout drafts; no OCR network or upload is registered.'
+        link ./evidence/ingestion.html 'Promotion application'
+      }
+      property = module 'Property inventory' 'Individually tracked possessions and their dated estimated values' {
+        style { color green }
+      }
+      reporting = module 'Reporting' 'Overview, capital history, exact reports, dated and current valuation, selected export; no domain tables' {
+        style { color cyan }
+        link ./evidence/reporting.html 'Reporting service'
+        link ./evidence/report-reads.html 'Report and export composition'
+      }
+      producers = component 'Command / audit / outbox owners' 'Shared transaction; not a second financial writer' {
+        style { color gray }
+        description 'Ledger calls the command-result, audit and outbox owners with the same transaction. They write their own tables atomically with the financial mutation. No external event delivery is implied.'
+        link ./evidence/results.html 'Idempotency and result owner'
+        link ./evidence/audit.html 'Audit owner'
+        link ./evidence/outbox.html 'Outbox owner'
+      }
+    }
+    database = database 'PostgreSQL' 'Composite ownership and FORCE RLS for space-owned data' {
+      technology 'PostgreSQL 17'
+      description 'Primary database, optionally with a physical read replica. All mutations and live authorization stay primary. Actor-scoped access records differ from space-owned finance. Unit of Work sets transaction-local space/actor context. This atlas does not connect to any database.'
+      link ./evidence/tenancy.html 'Tenant Unit of Work'
+      link ./evidence/schema.html 'Typed schema'
+      link ./evidence/tenancy-inventory.html 'Ownership and executable evidence inventory'
+    }
+    readReplica = database 'Optional read replica' 'Selected session financial reads; read-only consistent snapshots' {
+      technology 'PostgreSQL 17 hot standby'
+      description 'Same physical cluster and schema as primary. Explicit data actions pass current primary authorization, then a same-connection WAL replay gate before a repeatable-read, read-only tenant snapshot. Behind or unavailable replicas fall back to primary. PAT/MCP, commands, budget-gated reads and provider workflows retain primary transactions. Market enrollment remains primary.'
+    }
+
+  }
+
+  owner -> valtally 'Uses daily accounting'
+  owner -> valtally.pwa 'Browses and explicitly confirms'
+  agent -> valtally.backend.mcp 'Remote HTTP / OAuth PKCE or self-hosted PAT'
+  valtally.backend.mcp -> identity 'Hosted only: JWKS and online introspection'
+  valtally.backend.mcp -> valtally.backend.access 'Locks explicit grant through each action'
+  valtally.backend.mcp -> valtally.backend.ledger.transactions 'Preview / confirmed commit / replay'
+  agent -> valtally.helper 'Calls authorized commands'
+  history -> valtally.helper 'Selected read-only input'
+  history -> valtally.pwa 'Receipt bundles; PDF parsing stays in the browser'
+  valtally.pwa -> valtally.backend.http 'HTTP / session + CSRF'
+  valtally.helper -> valtally.backend.http 'HTTP / scoped PAT'
+  valtally.backend.http -> valtally.backend.access 'Authenticates and authorizes'
+  valtally.backend.http -> valtally.backend.ledger.transactions 'Previews / commits'
+  valtally.backend.http -> valtally.backend.ledger.reads 'Reads current finances'
+  valtally.backend.http -> valtally.backend.ingestion 'Stages / promotes selected history'
+  valtally.backend.plugins -> valtally.backend.property 'Admits property inventory, ownership and dated estimates'
+  valtally.backend.property -> valtally.backend.producers 'Records confirmed changes in the same transaction'
+  valtally.backend.property -> valtally.database 'Owns property objects and valuations'
+  valtally.backend.reporting -> valtally.backend.property 'Reads effective valuations for net worth'
+  valtally.backend.http -> valtally.backend.reporting 'Reads overview, valuation and export'
+  valtally.backend.http -> valtally.backend.plugins 'Dispatches account-enabled extensions'
+  valtally.backend.plugins -> valtally.backend.access 'Reads effective availability and actor activation'
+  valtally.backend.plugins -> valtally.backend.ingestion 'Admits file imports and invokes connector owner services'
+  valtally.backend.plugins -> valtally.backend.debts 'Dispatches enabled debt routes'
+  valtally.backend.debts -> valtally.backend.ledger.reads 'Reads current dedicated-account positions'
+  valtally.backend.debts -> valtally.backend.ledger.reference 'Creates accounts through Ledger'
+  valtally.backend.debts -> valtally.backend.ledger.corrections 'Deletes all linked current activity atomically'
+  valtally.backend.debts -> valtally.backend.producers 'Atomic metadata result / audit / outbox'
+  valtally.backend.debts -> valtally.database 'Writes only debt metadata'
+  valtally.backend.plugins -> valtally.backend.calendar 'Dispatches calendar requests'
+  valtally.backend.calendar -> valtally.backend.ledger.transactions 'Validates templates; previews and commits due payments atomically'
+  valtally.backend.calendar -> valtally.backend.access 'Rechecks actor membership and plugin activation'
+  valtally.backend.calendar -> valtally.backend.producers 'Atomic result / audit / outbox'
+  valtally.backend.calendar -> valtally.database 'Writes only schedules and occurrence links'
+  valtally.backend.plugins -> valtally.backend.budgeting 'Dispatches enabled planning routes'
+  valtally.backend.budgeting -> valtally.backend.ledger.reads 'Reads current posted category amounts'
+  valtally.backend.budgeting -> valtally.backend.calendar 'Reads authorized planned and paid expense occurrences'
+  valtally.backend.budgeting -> valtally.backend.reporting 'Composes dated presentation valuation'
+  valtally.backend.budgeting -> valtally.backend.producers 'Reads durable first command dates'
+  valtally.backend.budgeting -> valtally.backend.producers 'Atomic configuration result / audit / outbox'
+  valtally.backend.budgeting -> valtally.database 'Writes only budget allocations and membership'
+  valtally.backend.plugins -> valtally.backend.reporting 'Composes analytical reads'
+  valtally.backend.http -> valtally.backend.assets 'Reads currency catalog and manages asset presentation and rate configuration'
+  valtally.backend.ingestion -> valtally.backend.assets 'Calls owning service'
+  valtally.backend.ingestion -> valtally.backend.ledger 'Calls in-context owning services'
+  valtally.backend.assets -> prices 'Serve worker and explicit daily job command share DB claims; fetch outside transactions'
+  valtally.backend.reporting -> valtally.backend.assets 'Reads asset settings and shared PostgreSQL quotes'
+  valtally.backend.reporting -> valtally.backend.ledger.reads 'Reads per-unit balances and journal aggregates'
+  valtally.backend.ledger.transactions -> valtally.backend.ledger.reference 'Validates account/category/tag and optional field selection'
+  valtally.backend.ledger.transactions -> valtally.backend.assets 'Reads exact asset scale'
+  valtally.backend.ledger.transactions -> valtally.backend.producers 'Calls owners inside the same transaction'
+  valtally.backend.ledger.corrections -> valtally.backend.producers 'Atomic result / audit / outbox'
+  valtally.backend.ledger.transactions -> valtally.database 'Writes balanced revision + postings'
+  valtally.backend.ledger.corrections -> valtally.database 'Appends immutable revisions'
+  valtally.backend.ledger.reference -> valtally.database 'Owns reference tables'
+  valtally.backend.ledger.reads -> valtally.database 'Reads current balanced revisions'
+  valtally.database -> valtally.readReplica 'Optional physical WAL replication'
+  valtally.backend.http -> valtally.readReplica 'Explicit financial data actions after primary authorization and replay check'
+  valtally.pwa -> identity 'Registration, login and recovery in the Valtally theme; adapter-provided account section links with a configured return to Settings'
+  valtally.backend.access -> valtally.backend.ledger.reads 'Reads aggregate account usage under member-space RLS'
+  valtally.backend.access -> valtally.backend.ledger.reference 'Seeds default categories within new-space transaction'
+  valtally.backend.access -> valtally.backend.ingestion 'Counts actor-owned saved bank connections'
+  valtally.backend.access -> stripe 'Optional trusted billing adapter: account-bound Checkout, portal and signed event reconciliation'
+  valtally.pwa -> stripe 'Redirects to sandbox Checkout and Customer Portal'
+  valtally.backend.access -> identity 'Optional adapter: OIDC/logout and restricted read-only operator directory'
+  valtally.backend.access -> valtally.database 'Owns access records'
+  valtally.backend.assets -> valtally.database 'Owns asset records'
+  valtally.backend.ingestion -> valtally.database 'Owns staging / source links'
+  valtally.backend.producers -> valtally.database 'Each owner writes its own tables'
+}

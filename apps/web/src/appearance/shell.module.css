@@ -1,0 +1,274 @@
+form + .appearanceControls {
+  margin-block-start: 1.25rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--line);
+}
+.appearanceControls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  font-size: 0.875rem;
+}
+.appearanceControls select {
+  min-block-size: 2.5rem;
+  max-inline-size: 100%;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: inherit;
+}
+.appearanceControls details {
+  grid-column: 1 / -1;
+}
+.appearanceControls summary {
+  cursor: pointer;
+  color: var(--ink-muted);
+}
+.appearanceOptions {
+  padding-block-start: 0.5rem;
+}
+.appearanceOptions label {
+  display: grid;
+  gap: 0.35rem;
+  min-inline-size: 0;
+  margin-block: 0.75rem;
+}
+.appearanceControls details:not([open]) > .appearanceOptions {
+  display: none;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--ink);
+  font-weight: 720;
+  letter-spacing: -0.055em;
+  font-size: 1.35rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.mark {
+  display: block;
+  inline-size: 1.8rem;
+  block-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+/* One row on touch screens, one column in the desktop sidebar. */
+.navigation {
+  display: flex;
+  flex-wrap: nowrap;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  gap: 0.125rem;
+}
+.navigation a,
+.navigation button {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 0.9rem;
+  border: 0;
+  box-shadow: none;
+  border-radius: calc(var(--radius) - 4px);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  min-block-size: 2.75rem;
+  font-weight: 500;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.navigation bdi {
+  min-inline-size: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.navigation svg {
+  flex-shrink: 0;
+  color: var(--ink-muted);
+}
+.navigation [aria-current='page'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.navigation [aria-current='page'] svg {
+  color: var(--accent);
+}
+@media (hover: hover) {
+  .navigation a:not([aria-current]):hover,
+  .navigation button:not([aria-current]):hover {
+    background: var(--surface-subtle);
+  }
+}
+@media (max-width: 1023px) {
+  .navigation {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 3;
+    block-size: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom));
+    padding: 0.25rem max(0.5rem, env(safe-area-inset-right)) env(safe-area-inset-bottom)
+      max(0.5rem, env(safe-area-inset-left));
+    overflow: visible;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    background: var(--surface-raised);
+    border-block-start: 1px solid var(--line);
+  }
+  .navigation a,
+  .navigation button {
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    min-inline-size: 0;
+    gap: 0.3rem;
+    padding: 0.4rem 0.25rem;
+    font-size: 0.75rem;
+    white-space: normal;
+    text-align: center;
+  }
+  .navigation :focus-visible {
+    outline-offset: -3px;
+  }
+  .moreNavigation {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+  .moreNavigation > summary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    min-block-size: 100%;
+    padding: 0.4rem 0.25rem;
+    font-size: 0.75rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .moreNavigation > summary::-webkit-details-marker {
+    display: none;
+  }
+  .moreNavigation > summary[data-active='true'] {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 8px;
+  }
+  .morePanel {
+    position: absolute;
+    inset-inline: 0.5rem;
+    inset-block-end: calc(100% + 0.4rem);
+    max-block-size: min(70vh, 30rem);
+    overflow-y: auto;
+    padding: 0.5rem;
+    background: var(--surface-raised);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px #0002;
+  }
+  .morePanel a,
+  .morePanel button {
+    inline-size: 100%;
+    flex-direction: row;
+    justify-content: start;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 359px) {
+  .brand > span {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  .brand {
+    padding: 0.35rem 0.75rem 1.9rem;
+    font-size: 1.55rem;
+  }
+  .mark {
+    inline-size: 2rem;
+    block-size: 2rem;
+  }
+  .navigation {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.accountActions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-block-start: auto;
+}
+@media (min-width: 1024px) {
+  .accountActions {
+    padding: 1rem 0.5rem 0;
+    border-block-start: 1px solid var(--line);
+    justify-content: space-between;
+  }
+  .navigation {
+    overflow-y: auto;
+    gap: 0.4rem;
+    padding-block-end: 1rem;
+  }
+  .navigation a[href='/settings'] {
+    margin-block-start: 0.75rem;
+  }
+}
+@media (max-width: 1023px) {
+  .accountActions {
+    margin: 0;
+    flex: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .brand {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    justify-content: center;
+  }
+  .accountActions {
+    order: 1;
+  }
+  .morePanel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem;
+    max-block-size: min(60dvh, 24rem);
+    overscroll-behavior: contain;
+  }
+  .morePanel :is(a, button) {
+    gap: 0.5rem;
+    min-block-size: 3rem;
+    text-align: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .accountActions {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    max-inline-size: 72%;
+  }
+  .accountActions > span {
+    min-inline-size: 0;
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+  .accountActions > button {
+    flex-shrink: 0;
+  }
+}

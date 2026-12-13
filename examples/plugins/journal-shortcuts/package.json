@@ -1,0 +1,30 @@
+{
+  "name": "valtally-plugin-journal-shortcuts",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "valtally": {
+    "id": "journal-shortcuts",
+    "name": "Journal shortcuts",
+    "description": "Search for a common expense or suggest a comment on a new operation.",
+    "version": "1.0.0",
+    "sdkVersion": 1,
+    "defaultEnabled": false,
+    "app": "./app.js",
+    "surfaces": [
+      "journal",
+      "entry"
+    ],
+    "translations": {
+      "ru": {
+        "name": "Быстрые действия в журнале",
+        "description": "Поиск частых расходов и подсказки для комментария к новой операции."
+      },
+      "fr": {
+        "name": "Raccourcis du journal",
+        "description": "Recherchez des dépenses courantes et obtenez une suggestion de commentaire pour une nouvelle opération."
+      }
+    }
+  }
+}

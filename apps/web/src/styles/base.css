@@ -1,0 +1,312 @@
+/* Inter's tabular 1 has a foot that fills the column without widening inline dates or inputs. */
+@font-face {
+  font-family: 'Inter Digits';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./fonts/inter-digits.woff2?no-inline') format('woff2');
+  unicode-range: U+0030-0039;
+}
+@font-face {
+  font-family: Onest;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./fonts/onest-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: Onest;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./fonts/onest-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* Semantic presentation tokens; reviewed declarations are owned by appearance/definitions.ts. */
+:root {
+  /* Keep page width stable when a destination needs vertical scrolling. */
+  scrollbar-gutter: stable;
+  --surface: #f4f7f6;
+  --surface-raised: #fff;
+  --surface-subtle: #eaf2ef;
+  --ink: #0b3040;
+  --ink-muted: #496164;
+  --line: #dce6e3;
+  --accent: #006958;
+  --on-accent: #fff;
+  --accent-soft: #deefe9;
+  --danger: #b42b3a;
+  --expense-soft: #faeded;
+  --income: #006958;
+  --income-soft: #deefe9;
+  --transfer: #315ba8;
+  --focus: #136b9b;
+  --backdrop: #0b304066;
+  --radius: 12px;
+  --space: 8px;
+  --vt-motion-fast: 140ms;
+  --mobile-nav-height: 4.25rem;
+  --shadow: 0 1px 2px #0b304008, 0 4px 14px #0b30400a;
+  --font-sans: 'Inter Digits', Onest, system-ui, sans-serif;
+  /* The balance panel has a dark ground in both appearance modes. */
+  --balance-ink: #fff;
+  --balance-muted: #c7e5df;
+  --balance-surface: #0b403d;
+  --balance-raised: #104c47;
+  --balance-selected: #195953;
+  --balance-accent: #b0f3db;
+  /* Validated categorical chart slots (fixed order, never cycled); "other" is neutral. */
+  --chart-1: #347fb7;
+  --chart-2: #d86a3f;
+  --chart-3: #549679;
+  --chart-4: #d49a32;
+  --chart-5: #c87394;
+  --chart-6: #469fa3;
+  --chart-7: #086b59;
+  --chart-8: #ce5762;
+  --chart-other: #b3aea6;
+  color-scheme: light;
+}
+:root[data-theme='indigo'] {
+  --balance-surface: #2e2f5b;
+  --balance-raised: #393969;
+  --balance-selected: #4a497d;
+  --balance-muted: #deddf4;
+  --balance-accent: #e0dcff;
+}
+:root[data-appearance='dark'] {
+  --surface: #0a191e;
+  --surface-raised: #13282e;
+  --surface-subtle: #1b373e;
+  --ink: #f1f5f7;
+  --ink-muted: #b8c7d1;
+  --line: #2b474e;
+  --accent: #6ee7c4;
+  --on-accent: #08271e;
+  --accent-soft: #1a3a35;
+  --danger: #fb8b96;
+  --expense-soft: #402a32;
+  --income: #6ee7b7;
+  --income-soft: #17382d;
+  --transfer: #a5b4c5;
+  --focus: #6ee7c4;
+  --backdrop: #03080cb8;
+  --vt-bg-canvas: var(--surface);
+  --vt-bg-sidebar: #0f2026;
+  --vt-bg-surface: var(--surface-raised);
+  --vt-bg-raised: #1b2d39;
+  --vt-bg-hover: var(--surface-subtle);
+  --vt-bg-input: #102126;
+  --vt-bg-selected: var(--accent-soft);
+  --vt-bg-disabled: #1b2932;
+  --vt-border-subtle: #223440;
+  --vt-border-default: var(--line);
+  --vt-border-control: #658394;
+  --vt-border-control-hover: #89a4b5;
+  --vt-text-primary: var(--ink);
+  --vt-text-secondary: var(--ink-muted);
+  --vt-text-muted: #94a9b8;
+  --vt-text-disabled: #7a8d99;
+  --vt-accent-hover: #8bf0d4;
+  --vt-accent-pressed: #4ed5ad;
+  --vt-expense: var(--danger);
+  --vt-transfer-bg: #25323f;
+  --vt-warning: #f2c27a;
+  --vt-warning-bg: #3b3020;
+  --vt-info: #97bef0;
+  --vt-info-bg: #20334c;
+  --vt-violet: #b7acee;
+  --vt-violet-bg: #2d2c43;
+  --vt-shadow-panel: 0 4px 16px rgb(0 0 0 / 12%);
+  --vt-shadow-popover: 0 16px 48px rgb(0 0 0 / 35%);
+  --vt-motion-normal: 180ms;
+  --chart-1: #6ee7c4;
+  --chart-2: #97bef0;
+  --chart-3: #b7acee;
+  --chart-4: #f2c27a;
+  --chart-5: #e695ba;
+  --chart-6: #84c5b9;
+  --chart-7: #a5b4c5;
+  --chart-8: #d8a6c8;
+  --chart-other: #94a9b8;
+  color-scheme: dark;
+}
+:root[data-appearance='dark'][data-theme='indigo'] {
+  --vt-accent-hover: #ccc8ff;
+  --vt-accent-pressed: #a59eec;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-appearance]) {
+    /* The blocking bootstrap leaves system mode unset until React resolves it. */
+    --surface: #0a191e;
+    --surface-raised: #13282e;
+    --surface-subtle: #1b373e;
+    --ink: #f1f5f7;
+    --ink-muted: #b8c7d1;
+    --line: #2b474e;
+    --accent: #6ee7c4;
+    --on-accent: #08271e;
+    --accent-soft: #1a3a35;
+    --danger: #fb8b96;
+    --expense-soft: #402a32;
+    --income: #6ee7b7;
+    --income-soft: #17382d;
+    --transfer: #a5b4c5;
+    --focus: #6ee7c4;
+    --backdrop: #03080cb8;
+    color-scheme: dark;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-appearance='dark'] {
+    --vt-motion-fast: 0ms;
+    --vt-motion-normal: 0ms;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(button, a, summary, input, select, textarea) {
+    transition:
+      color var(--vt-motion-fast),
+      background-color var(--vt-motion-fast),
+      border-color var(--vt-motion-fast),
+      box-shadow var(--vt-motion-fast);
+  }
+}
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  overflow-wrap: normal;
+  word-break: normal;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: lining-nums;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+a {
+  color: var(--accent);
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+/* Shared native controls also cover feature screens without a specialized component. */
+:where(button, input:not([type='checkbox'], [type='radio'], [type='color']), select, textarea) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--surface-raised);
+}
+:where(button) {
+  line-height: 1.4;
+}
+/* Only technical values may wrap between characters; labels keep whole words. */
+:where(code) {
+  overflow-wrap: anywhere;
+}
+:where(button:disabled, input:disabled, select:disabled) {
+  opacity: 0.6;
+}
+:where(input[type='checkbox'], input[type='radio']) {
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex-shrink: 0;
+}
+:root[data-appearance='dark']
+  :is(input:not([type='checkbox'], [type='radio'], [type='color']), select, textarea) {
+  background: var(--vt-bg-input);
+  border-color: var(--vt-border-control);
+}
+:root[data-appearance='dark'] :where(input, textarea)::placeholder {
+  color: var(--vt-text-muted);
+  opacity: 1;
+}
+:root[data-appearance='dark'] :where(input[type='checkbox'], input[type='radio']) {
+  outline-color: var(--vt-border-control);
+}
+:root[data-appearance='dark'] :where(button, input, select, textarea):disabled {
+  background-color: var(--vt-bg-disabled);
+  color: var(--vt-text-disabled);
+  opacity: 1;
+}
+@media (hover: hover) {
+  :root[data-appearance='dark'] :where(input, select, textarea):not(:disabled):hover {
+    border-color: var(--vt-border-control-hover);
+  }
+}
+:where(summary) {
+  cursor: pointer;
+}
+@media (pointer: coarse) {
+  :where(button, input:not([type='checkbox'], [type='radio'], [type='color']), select, textarea) {
+    min-block-size: 2.75rem;
+  }
+}
+/* Native popup menus need an opaque themed surface, including transparent selects. */
+select option,
+select optgroup {
+  background-color: var(--surface-raised);
+  color: var(--ink);
+}
+:root[data-appearance='dark'] select option,
+:root[data-appearance='dark'] select optgroup {
+  background-color: var(--vt-bg-input);
+}
+button:disabled {
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+input,
+select,
+textarea {
+  accent-color: var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media (max-width: 767px) {
+  :root :where(input:not([type='checkbox'], [type='radio'], [type='color']), select, textarea) {
+    font-size: 1rem;
+  }
+}
+
+/* The dialog owns scrolling while the page underneath is inert. */
+:root:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    scrollbar-gutter: auto;
+  }
+}

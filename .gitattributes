@@ -1,0 +1,3 @@
+# Linux containers run these scripts and verify migrations byte for byte.
+*.sh text eol=lf
+*.sql text eol=lf

@@ -1,0 +1,97 @@
+name: valtally
+
+# The migration command and the serving command are the same image. Deploying this
+# stack therefore cannot produce a serving process built from different sources than
+# the migrations applied in front of it.
+x-application: &application
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+    target: release
+    args:
+      VALTALLY_APP_COMMIT: ${VALTALLY_APP_COMMIT:-}
+  image: ${VALTALLY_IMAGE:-valtally:local}
+  pull_policy: build
+  depends_on:
+    postgres:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:17-alpine@sha256:526f86d93c6ea08fd3f1fe5605650cacc781b2c6013169a0ad8f42c7d3d84f32
+    environment:
+      # Fixed, not configurable: this value is a PostgreSQL identifier here and a URI
+      # path segment in the connection URLs below, and those two grammars disagree.
+      POSTGRES_DB: valtally
+      POSTGRES_USER: ${VALTALLY_POSTGRES_SUPERUSER:?set VALTALLY_POSTGRES_SUPERUSER, see docs/operations/configuration.md}
+      POSTGRES_PASSWORD: ${VALTALLY_POSTGRES_SUPERUSER_PASSWORD:?set VALTALLY_POSTGRES_SUPERUSER_PASSWORD, see docs/operations/configuration.md}
+      VALTALLY_MIGRATION_DB_PASSWORD: ${VALTALLY_MIGRATION_DB_PASSWORD:?set VALTALLY_MIGRATION_DB_PASSWORD, see docs/operations/configuration.md}
+      VALTALLY_RUNTIME_DB_PASSWORD: ${VALTALLY_RUNTIME_DB_PASSWORD:?set VALTALLY_RUNTIME_DB_PASSWORD, see docs/operations/configuration.md}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres:/provisioning:ro
+      - ./docker/postgres/initdb.sh:/docker-entrypoint-initdb.d/10-valtally-provisioning.sh:ro
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'pg_isready --host 127.0.0.1 --username "$$POSTGRES_USER" --dbname "$$POSTGRES_DB"',
+        ]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    restart: unless-stopped
+
+  # Applies the artifact's forward migrations and exits. It is the only component
+  # connected as the schema-owning role.
+  migrate:
+    <<: *application
+    command: ['migrate']
+    environment:
+      VALTALLY_MIGRATION_DATABASE_URL: postgresql://valtally_migration:${VALTALLY_MIGRATION_DB_PASSWORD:?set VALTALLY_MIGRATION_DB_PASSWORD, see docs/operations/configuration.md}@postgres:5432/valtally
+      VALTALLY_LOG_LEVEL: ${VALTALLY_LOG_LEVEL:-info}
+      VALTALLY_ENVIRONMENT: ${VALTALLY_ENVIRONMENT:-unknown}
+    restart: 'no'
+
+  app:
+    <<: *application
+    command: ['serve']
+    environment:
+      VALTALLY_LEDGER_READ_PROJECTIONS: ${VALTALLY_LEDGER_READ_PROJECTIONS:-enabled}
+      VALTALLY_DATABASE_URL: postgresql://valtally_runtime:${VALTALLY_RUNTIME_DB_PASSWORD:?set VALTALLY_RUNTIME_DB_PASSWORD, see docs/operations/configuration.md}@postgres:5432/valtally
+      VALTALLY_DATABASE_POOL_SIZE: ${VALTALLY_DATABASE_POOL_SIZE:-10}
+      VALTALLY_READ_DATABASE_URL: ${VALTALLY_READ_DATABASE_URL:-}
+      VALTALLY_APP_MASTER_KEY: ${VALTALLY_APP_MASTER_KEY:?set VALTALLY_APP_MASTER_KEY, see docs/operations/configuration.md}
+      VALTALLY_COINGECKO_PLAN: ${VALTALLY_COINGECKO_PLAN:-demo}
+      VALTALLY_COINGECKO_API_KEY: ${VALTALLY_COINGECKO_API_KEY:-}
+      VALTALLY_TRONGRID_API_KEY: ${VALTALLY_TRONGRID_API_KEY:-}
+      VALTALLY_SOLANA_HELIUS_API_KEY: ${VALTALLY_SOLANA_HELIUS_API_KEY:-}
+      VALTALLY_LOG_LEVEL: ${VALTALLY_LOG_LEVEL:-info}
+      VALTALLY_ENVIRONMENT: ${VALTALLY_ENVIRONMENT:-unknown}
+      VALTALLY_SETUP_SECRET_PATH: ${VALTALLY_SETUP_SECRET_PATH:-/run/valtally/setup-secret}
+      # Empty by default: with no proxy named, a forwarded client address is ignored and
+      # the connecting socket decides who is on loopback.
+      VALTALLY_TRUSTED_PROXIES: ${VALTALLY_TRUSTED_PROXIES:-}
+      VALTALLY_PUBLIC_ORIGIN: ${VALTALLY_PUBLIC_ORIGIN:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - '${VALTALLY_HTTP_PUBLISH:-127.0.0.1:8080}:8080'
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8080/health/ready').then((r) => process.exit(r.status === 200 ? 0 : 1), () => process.exit(1))"
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    restart: unless-stopped
+
+volumes:
+  postgres-data:

@@ -1,0 +1,19 @@
+# Optional helper, separate from the server image and its credential volumes.
+# Combine with the selected application's Compose file.
+services:
+  agent:
+    build:
+      context: ${VALTALLY_AGENT_BUILD_CONTEXT:-.}
+      dockerfile: docker/Dockerfile
+      target: agent
+    image: valtally:local-agent
+    user: '${VALTALLY_AGENT_UID:-1000}:${VALTALLY_AGENT_GID:-1000}'
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /run/valtally-agent:mode=0700,uid=${VALTALLY_AGENT_UID:-1000},gid=${VALTALLY_AGENT_GID:-1000}
+    working_dir: /run/valtally-agent
+    command: ['node', '-e', 'setInterval(() => {}, 3600000)']
+    restart: 'no'

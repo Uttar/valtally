@@ -1,0 +1,23 @@
+{
+  "exclude": [
+    "tools/",
+    "docs/architecture/.generated/",
+    "apps/web/src/api/generated/",
+    "locales/",
+    "openapi/",
+    "evals/",
+    ".agents/",
+    ".codex/",
+    ".superpowers/",
+    ".container-home/",
+    ".env*",
+    "**/.env*",
+    "**/*.env",
+    "**/*.csv",
+    "**/*.sqlite*",
+    "**/*.db",
+    "**/*.pem",
+    "**/*.key"
+  ],
+  "deprioritize": ["scripts/", "apps/agent/src/"]
+}

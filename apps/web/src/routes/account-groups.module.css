@@ -1,0 +1,74 @@
+.field {
+  display: grid;
+  gap: 8px;
+  margin-block: 16px;
+}
+.field small,
+.hint {
+  color: var(--ink-muted);
+}
+.group {
+  border-block-start: 1px solid var(--line);
+  margin-block: 12px;
+}
+.group > summary {
+  padding: 16px 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.group > summary > span + span {
+  float: inline-end;
+  font-weight: 400;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 1.25rem;
+}
+.metrics > div {
+  min-inline-size: 0;
+  display: grid;
+  gap: 8px;
+}
+.metrics > div + div {
+  padding-inline-start: 1.25rem;
+  border-inline-start: 1px solid var(--line);
+}
+.metrics > div > span {
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+.metrics small {
+  color: var(--ink-muted);
+}
+.totals {
+  margin-block: 16px 24px;
+}
+.totals summary {
+  cursor: pointer;
+  padding-block: 12px;
+}
+@media (max-width: 480px) {
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+  .metrics > div + div {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+  .group > summary > span + span {
+    float: none;
+    display: block;
+    margin-block-start: 6px;
+  }
+}
+
+.metricAmount {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  letter-spacing: -0.035em;
+  font-weight: 590;
+  min-inline-size: 0;
+}

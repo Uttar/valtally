@@ -1,0 +1,11 @@
+# Deliberately independent of the product workspace and its Docker dependency layers.
+packages:
+  - .
+
+# This independent workspace does not inherit the product's build policy.
+# esbuild uses its optional platform binary without running its install script.
+allowBuilds:
+  esbuild: false
+
+overrides:
+  cross-spawn@>=7.0.0 <7.1.1: 7.1.1

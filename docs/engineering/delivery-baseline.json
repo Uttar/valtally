@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "status": "initial_baseline",
+  "algorithm_version": 4,
+  "metrics": {
+    "dependencies": {
+      "production": 14,
+      "development": 20,
+      "resolved": 451
+    },
+    "bundle": {
+      "assets": 6,
+      "raw_bytes": 446409,
+      "gzip_bytes": 127494
+    },
+    "modules": {
+      "server": {
+        "files": 45,
+        "production_lines": 6437,
+        "functions": 392,
+        "complexity_total": 1008,
+        "complexity_decisions": 616,
+        "complexity_max": 12,
+        "complexity_per_function_ppm": 2571429,
+        "duplicated_windows": 425,
+        "duplication_ppm": 11089,
+        "dead_files": 0
+      },
+      "web": {
+        "files": 25,
+        "production_lines": 3155,
+        "functions": 203,
+        "complexity_total": 472,
+        "complexity_decisions": 269,
+        "complexity_max": 21,
+        "complexity_per_function_ppm": 2325123,
+        "duplicated_windows": 1304,
+        "duplication_ppm": 77279,
+        "dead_files": 0
+      },
+      "delivery": {
+        "files": 13,
+        "production_lines": 6593,
+        "functions": 441,
+        "complexity_total": 2314,
+        "complexity_decisions": 1873,
+        "complexity_max": 170,
+        "complexity_per_function_ppm": 5247166,
+        "duplicated_windows": 0,
+        "duplication_ppm": 0,
+        "dead_files": 0
+      }
+    }
+  }
+}

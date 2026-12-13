@@ -1,0 +1,34 @@
+{
+  "name": "@valtally/web",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "vite build",
+    "i18n:extract": "formatjs extract 'src/**/*.ts' 'src/**/*.tsx' --ignore 'src/api/generated/**' --ignore 'src/**/*.test.ts' --ignore 'src/**/*.test.tsx' --out-file ../../locales/web/en.json --id-interpolation-pattern '[sha512:contenthash:base64:6]'",
+    "i18n:compile": "formatjs compile ../../locales/web/ru.json --ast --format simple --out-file ../../locales/compiled/ru.json && formatjs compile ../../locales/web/fr.json --ast --format simple --out-file ../../locales/compiled/fr.json && formatjs compile ../../locales/web/en.json --ast --pseudo-locale en-XA --out-file ../../locales/compiled/en-XA.json && formatjs compile ../../locales/web/en.json --ast --pseudo-locale en-XB --out-file ../../locales/compiled/en-XB.json"
+  },
+  "dependencies": {
+    "@formatjs/intl-localematcher": "0.8.13",
+    "@tanstack/react-query": "5.101.4",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-intl": "10.1.22",
+    "react-router": "8.5.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "@babel/core": "8.0.1",
+    "@formatjs/cli": "6.16.19",
+    "@formatjs/icu-messageformat-parser": "3.5.17",
+    "@playwright/test": "1.65.1",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "@vitejs/plugin-react": "6.1.0",
+    "babel-plugin-formatjs": "13.0.1",
+    "orval": "8.24.0",
+    "vite": "8.2.4"
+  }
+}

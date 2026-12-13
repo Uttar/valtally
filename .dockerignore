@@ -1,0 +1,23 @@
+# The build context carries sources and manifests only. Dependencies are installed
+# inside the image from the lockfile, so a host or toolchain install can never leak
+# into the artifact.
+.git/
+.github/
+.superpowers/
+.container-home/
+.codegraph/
+.codegraph-*/
+# Independent developer tools never enter the product build context.
+tools/development/
+# Every supported dotenv secret name, at any depth. A leading `**/` is required
+# because a bare pattern is matched against the whole context-relative path, so it
+# would exclude only a file sitting at the repository root.
+**/.env
+**/.env.*
+**/*.env
+node_modules/
+**/node_modules/
+**/dist/
+*.tsbuildinfo
+docs/
+scripts/

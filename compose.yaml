@@ -1,0 +1,103 @@
+name: valtally-local-docker
+
+# Zero-configuration localhost deployment. For operator-supplied credentials use
+# compose.configured.yaml explicitly; this local stack never reads host secrets.
+x-application: &application
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+    target: release
+  image: ${VALTALLY_IMAGE:-valtally:local-docker}
+  pull_policy: build
+
+services:
+  initialize:
+    <<: *application
+    user: '0:0'
+    entrypoint: ['node', '/local/initialize.js']
+    command: []
+    volumes:
+      - ./docker/local:/local:ro
+      - postgres-credentials:/local-secrets/postgres
+      - migration-credentials:/local-secrets/migration
+      - app-credentials:/local-secrets/app
+      - postgres-data:/postgres-data:ro
+    restart: 'no'
+
+  postgres:
+    image: postgres:17-alpine@sha256:526f86d93c6ea08fd3f1fe5605650cacc781b2c6013169a0ad8f42c7d3d84f32
+    entrypoint: ['/bin/sh', '/local/postgres.sh']
+    command: ['postgres']
+    environment:
+      POSTGRES_DB: valtally
+    depends_on:
+      initialize:
+        condition: service_completed_successfully
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - postgres-credentials:/run/valtally-local:ro
+      - ./docker/local:/local:ro
+      - ./docker/postgres:/provisioning:ro
+      - ./docker/postgres/initdb.sh:/docker-entrypoint-initdb.d/10-valtally-provisioning.sh:ro
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'pg_isready --host 127.0.0.1 --username valtally_local_admin --dbname valtally',
+        ]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    restart: unless-stopped
+
+  migrate:
+    <<: *application
+    environment:
+      VALTALLY_ENVIRONMENT: development
+    entrypoint: ['/bin/sh', '/local/application.sh']
+    command: ['migrate']
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - migration-credentials:/run/valtally-local:ro
+      - ./docker/local:/local:ro
+    restart: 'no'
+
+  app:
+    <<: *application
+    environment:
+      VALTALLY_LEDGER_READ_PROJECTIONS: ${VALTALLY_LEDGER_READ_PROJECTIONS:-enabled}
+      VALTALLY_LOCAL_AGENT_ENABLED: '1'
+      VALTALLY_PUBLIC_ORIGIN: ${VALTALLY_PUBLIC_ORIGIN:-http://127.0.0.1:${VALTALLY_LOCAL_PORT:-8080}}
+      VALTALLY_ENVIRONMENT: development
+    entrypoint: ['/bin/sh', '/local/application.sh']
+    command: ['serve']
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    volumes:
+      - app-credentials:/run/valtally-local:ro
+      - ./docker/local:/local:ro
+    ports:
+      - host_ip: 127.0.0.1
+        published: '${VALTALLY_LOCAL_PORT:-8080}'
+        target: 8080
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8080/health/ready').then((r) => process.exit(r.status === 200 ? 0 : 1), () => process.exit(1))"
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  postgres-credentials:
+  migration-credentials:
+  app-credentials:

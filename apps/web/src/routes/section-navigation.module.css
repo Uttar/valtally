@@ -1,0 +1,59 @@
+.navigation {
+  margin-block-end: 0.75rem;
+  min-inline-size: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+}
+.navigation summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  gap: 0.1rem 0.75rem;
+  min-block-size: 3rem;
+  padding: 0.45rem 0.8rem;
+  list-style: none;
+}
+.navigation summary::-webkit-details-marker {
+  display: none;
+}
+.navigation summary > strong {
+  grid-column: 1;
+  font-weight: 600;
+}
+.navigation summary::after {
+  content: '';
+  grid-area: 1 / 2;
+  align-self: center;
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.navigation details[open] > summary::after {
+  transform: rotate(225deg);
+}
+.choices {
+  display: grid;
+  padding: 0.25rem;
+  border-block-start: 1px solid var(--line);
+}
+.navigation .choices :is(a, button) {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding: 0.45rem 0.65rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  text-align: start;
+  font: inherit;
+  text-decoration: none;
+}
+.navigation .choices [aria-current='page'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}

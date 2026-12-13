@@ -1,0 +1,112 @@
+.connection {
+  padding-block: 1rem;
+  border-block-end: 1px solid var(--line);
+}
+bdi.address {
+  overflow-wrap: anywhere;
+  font-family: monospace;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.total {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+.networks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+}
+.networks dd {
+  margin-inline-start: 0;
+}
+.table {
+  overflow-x: auto;
+}
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th,
+.table td {
+  text-align: start;
+  padding: 0.75rem;
+  border-block-end: 1px solid var(--line);
+}
+.table small {
+  display: block;
+}
+
+.actions label {
+  display: grid;
+  gap: 0.4rem;
+  min-inline-size: 0;
+}
+.actions input,
+.actions select {
+  max-inline-size: 100%;
+}
+
+.logo {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  vertical-align: middle;
+  margin-inline-end: 0.5rem;
+}
+
+.historyTable th,
+.historyTable td {
+  padding-block: 0.5rem;
+  vertical-align: top;
+}
+.historyActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.historyTable p {
+  margin-block: 0.4rem;
+}
+
+@media (max-width: 600px) {
+  .networks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .table {
+    overscroll-behavior-inline: contain;
+  }
+  .historyTable,
+  .historyTable tbody {
+    display: block;
+  }
+  .historyTable thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .historyTable tr {
+    display: grid;
+    gap: 0.35rem;
+    padding-block: 0.65rem;
+    border-block-end: 1px solid var(--line);
+  }
+  .historyTable td {
+    border: 0;
+    min-inline-size: 0;
+    padding: 0.15rem 0.5rem;
+  }
+  .historyTable td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--ink-muted);
+    font-size: 0.75rem;
+  }
+  .historyActions button {
+    min-block-size: 2.75rem;
+  }
+}

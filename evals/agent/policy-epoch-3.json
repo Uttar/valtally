@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "policy_epoch": 3,
+  "predecessor_policy_epoch": 2,
+  "predecessor_path": "evals/agent/policy-anchor.json",
+  "authorized_task": "classify-compose-input",
+  "reason": "Reclassify exact compose.yaml as feature-maintained deployment evidence under mandatory architecture, compose, supply-chain, and reproducible gates.",
+  "feature_maintained_path": "compose.yaml",
+  "required_gates": ["architecture", "compose", "supply-chain", "reproducible"],
+  "trial_report_path": "evals/agent/policy-epoch-3-trials.json",
+  "trial_report_sha256": "cebe6b2d543fd6db46c1dd3491f3405458a3848e86c58afd7b79ad52874d773b"
+}

@@ -1,0 +1,72 @@
+.secondary,
+.link {
+  inline-size: 100%;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+}
+.link {
+  border-color: transparent;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.legalLinks {
+  margin: 0.75rem 0 0;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--line);
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+.legalLinks a {
+  display: inline-block;
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+.accountLinks {
+  display: grid;
+  margin-block: 1.25rem;
+  border-block-start: 1px solid var(--line);
+}
+.accountLinks a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-inline-size: 0;
+  padding: 1rem 0.5rem;
+  border-block-end: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+.accountLinks strong {
+  font-weight: 600;
+}
+.description {
+  display: block;
+  margin-block-start: 0.2rem;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+.arrow {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.arrow::before {
+  content: '\2192';
+}
+:global([dir='rtl']) .arrow {
+  transform: scaleX(-1);
+}
+@media (hover: hover) {
+  .accountLinks a:hover,
+  .secondary:hover {
+    background: var(--surface-subtle);
+  }
+}

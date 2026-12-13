@@ -1,0 +1,40 @@
+{
+  "name": "@valtally/server",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@fastify/cookie": "11.1.2",
+    "@fastify/type-provider-typebox": "6.1.0",
+    "@gdp-ts/core": "0.1.0",
+    "@modelcontextprotocol/sdk": "1.32.1",
+    "@node-rs/argon2": "2.1.0",
+    "@sinclair/typebox": "0.34.52",
+    "ccxt": "4.5.85",
+    "fastify": "5.12.6",
+    "kysely": "0.29.5",
+    "pg": "8.23.0",
+    "pino": "10.3.1"
+  },
+  "devDependencies": {
+    "@fastify/swagger": "9.8.1",
+    "@types/pg": "8.23.1"
+  },
+  "exports": {
+    "./identity-provider": {
+      "types": "./identity-provider.d.ts"
+    },
+    "./operator-directory": {
+      "types": "./operator-directory.d.ts"
+    },
+    "./billing-provider": {
+      "types": "./billing-provider.d.ts"
+    }
+  }
+}

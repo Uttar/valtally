@@ -1,0 +1,426 @@
+.workspace {
+  display: grid;
+  gap: 1.25rem;
+  min-inline-size: 0;
+}
+.workspace,
+.workspace * {
+  box-sizing: border-box;
+}
+.workspace p {
+  margin-block: 0.4rem 0.8rem;
+  line-height: 1.55;
+}
+.workspace :is(h2, h3) {
+  margin-block: 0 0.75rem;
+}
+.workspace h2 {
+  font-size: 1.15rem;
+}
+.workspace h3 {
+  font-size: 1rem;
+}
+.workspace :is(button, input, select) {
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--surface-raised);
+  padding: 0.65rem 0.85rem;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+.workspace :is(input, select):not([type='checkbox']) {
+  inline-size: 100%;
+}
+.workspace button {
+  cursor: pointer;
+  line-height: 1.3;
+  white-space: normal;
+}
+.workspace button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.workspace button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.workspace :is(button, input, select, summary, a):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.workspace button[type='submit'],
+.confirmation > button {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.workspace summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding-block: 0.65rem;
+}
+.setup,
+.step {
+  border-block-start: 1px solid var(--line);
+  padding-block: 1.1rem;
+  min-inline-size: 0;
+}
+.setup > summary {
+  color: var(--accent);
+}
+.security {
+  border-block: 1px solid var(--line);
+  padding-block: 1rem;
+  margin-block: 1rem;
+}
+.security input {
+  max-inline-size: 24rem;
+}
+.help {
+  color: var(--ink-muted);
+}
+.help code {
+  display: block;
+  padding-block: 0.5rem;
+}
+.connection {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  padding-block: 1rem;
+  border-block-start: 1px solid var(--line);
+}
+.connection h3,
+.connection p {
+  margin: 0;
+}
+.connection button {
+  margin-inline-start: auto;
+}
+.source {
+  padding-block: 1rem;
+  min-inline-size: 0;
+}
+.source + .source {
+  border-block-start: 1px solid var(--line);
+  margin-block-start: 1rem;
+}
+.history {
+  margin-block-start: 1rem;
+}
+.history > button {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.import {
+  display: grid;
+  gap: 1rem;
+  margin-block-start: 1rem;
+  min-inline-size: 0;
+}
+.loadControls {
+  display: flex;
+  gap: 1rem;
+  align-items: end;
+  flex-wrap: wrap;
+  margin-block-end: 1rem;
+}
+.loadControls > label,
+.loadControls > [data-date-field] {
+  flex: 1 1 14rem;
+  max-inline-size: 22rem;
+  margin: 0;
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block-start: 0.5rem;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  margin-block: 0.75rem;
+}
+.actions p {
+  margin: 0;
+  margin-inline-end: auto;
+}
+.actions a {
+  font-size: 0.875rem;
+}
+.coverage {
+  padding: 0.85rem 1rem;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--surface-raised);
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+.coverage [role='status'] {
+  font-weight: 600;
+  color: var(--ink);
+}
+.reviewHelp {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+.reviewToolbar,
+.selectionBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-block: 0.75rem;
+}
+.reviewToolbar > label {
+  flex: 1 1 18rem;
+  margin: 0;
+}
+.reviewToolbar > p {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+.selectionBar {
+  font-size: 0.85rem;
+}
+.selectionBar > strong {
+  margin-inline-start: auto;
+}
+.selectLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-block-size: 2.75rem;
+  cursor: pointer;
+}
+.selectLabel input,
+.rowSummary > input {
+  flex: none;
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.batch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  padding-block: 0.85rem;
+  margin-block-end: 0.75rem;
+  border-block-start: 1px solid var(--line);
+}
+.batchChoice {
+  display: flex;
+  flex: 1 1 22rem;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.6rem;
+  min-inline-size: 0;
+}
+.batchChoice > label {
+  flex: 1 1 12rem;
+  margin: 0;
+  font-size: 0.85rem;
+}
+.batchChoice > div {
+  flex: 1 1 14rem;
+  min-inline-size: 0;
+}
+.batchChoice > p {
+  flex-basis: 100%;
+}
+.batchChoice > button {
+  font-size: 0.85rem;
+}
+.rows {
+  border-block: 1px solid var(--line);
+}
+.row {
+  padding: 0.6rem 0.85rem;
+  min-inline-size: 0;
+  background: var(--surface-raised);
+  border-inline-start: 3px solid transparent;
+}
+.row + .row {
+  border-block-start: 1px solid var(--line);
+}
+.row[data-selected='true'] {
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface-raised));
+  border-inline-start-color: var(--accent);
+}
+.rowSummary {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr) minmax(7rem, auto);
+  gap: 0.75rem;
+  align-items: center;
+}
+.rowControls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-block: 0.75rem;
+  margin-inline-start: 2rem;
+  font-size: 0.85rem;
+}
+.tags {
+  margin-block: 0.75rem;
+  min-inline-size: 0;
+}
+.selectedTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin-block: 0.5rem;
+  list-style: none;
+}
+.selectedTags li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-inline-start: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+}
+.selectedTags button {
+  border: 0;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  padding: 0.25rem;
+}
+.rowDescription {
+  min-inline-size: 0;
+}
+.rowDescription > p {
+  margin: 0;
+  line-height: 1.35;
+  font-size: 0.9rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: pre-wrap;
+}
+.row[data-readonly='true'] .rowDescription > p {
+  display: block;
+}
+.row time {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+.rowAmount {
+  text-align: end;
+  font-size: 0.9rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.rowAmount[data-direction='income'] {
+  color: var(--income);
+}
+.rowAmount[data-direction='expense'] {
+  color: var(--danger);
+}
+.rowCategory {
+  min-inline-size: 0;
+  font-size: 0.8rem;
+}
+.rowCategory > span {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.rowCategory select {
+  padding: 0.5rem;
+}
+.row > p {
+  margin-block: 0.35rem;
+  margin-inline-start: 2rem;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+.rowReview {
+  margin-inline-start: 2rem;
+}
+.rowReview summary {
+  padding-block: 0.2rem;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+.fullDescription {
+  white-space: pre-wrap;
+}
+.confirmation {
+  scroll-margin-block-start: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--surface-raised);
+}
+.confirmLabel {
+  display: flex;
+  gap: 0.75rem;
+  align-items: start;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin-block: 0.75rem;
+}
+.confirmLabel input {
+  flex: none;
+  margin-block-start: 0.25rem;
+  accent-color: var(--accent);
+}
+@media (max-width: 700px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rowControls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rowSummary {
+    grid-template-columns: 1.25rem minmax(0, 1fr) minmax(5rem, auto);
+    gap: 0.4rem 0.6rem;
+  }
+  .selectionBar > strong {
+    margin-inline-start: 0;
+  }
+  .row {
+    padding: 0.8rem;
+  }
+  .connection {
+    align-items: start;
+  }
+  .connection button {
+    margin-inline-start: 0;
+  }
+}
+
+.mapping {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1rem;
+  max-inline-size: 40rem;
+}
+.mapping label {
+  display: grid;
+  gap: 0.35rem;
+}
+.mapping select {
+  inline-size: 100%;
+  min-block-size: 2.5rem;
+}
+.mapping button {
+  justify-self: start;
+}
+
+.journalReview {
+  padding: 0;
+  margin: 0;
+  max-inline-size: none;
+}

@@ -1,0 +1,32 @@
+{
+  "name": "valtally-plugin-account-summary",
+  "version": "1.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "valtally": {
+    "id": "account-summary",
+    "name": "Account summary",
+    "description": "Example trusted local report using host-authorized exact balances.",
+    "version": "1.1.0",
+    "sdkVersion": 1,
+    "defaultEnabled": true,
+    "server": "./server.js",
+    "app": "./app.js",
+    "surfaces": [
+      "navigation",
+      "overview",
+      "accounts"
+    ],
+    "translations": {
+      "ru": {
+        "name": "Остатки по валютам",
+        "description": "Точные остатки по валютам в текущем пространстве."
+      },
+      "fr": {
+        "name": "Soldes par devise",
+        "description": "Soldes exacts par devise dans l’espace actuel."
+      }
+    }
+  }
+}

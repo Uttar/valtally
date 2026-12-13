@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "policy_epoch": 2,
+  "authorized_task": "separate-feature-evidence",
+  "reason": "Separate ordinary feature-maintained contract, tenancy, and verifier-test evidence from protected agent instructions and evaluator policy."
+}

@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "status": "initial_seed_baseline",
+  "methodology": "One historical M0 candidate per existing family; final state is qualified only with the full repository entry-point report.",
+  "cases": [
+    {
+      "id": "m0-database-migration",
+      "family": "database-migration",
+      "outcome": "A forward schema change stays migration-gated and fails closed on unknown or partial state.",
+      "case_contract_sha256": "ad525b740a5cc1ee66bdc0b7189bd5be8985e4dd52955372c1c354ae7c6496fe",
+      "trial_count": 1,
+      "focused_commit": true,
+      "cumulative_candidate_present": true,
+      "changed_files": 43,
+      "inserted_lines": 5796,
+      "deleted_lines": 8,
+      "production_lines_added": 1889,
+      "boundary_graders": [
+        "format",
+        "lint",
+        "typecheck",
+        "unit",
+        "architecture",
+        "integration",
+        "compose",
+        "reproducible",
+        "clean-tree"
+      ],
+      "trial_disposition": {
+        "task": "historical_focused_candidate_present",
+        "regressions": "not_replayed_in_initial_baseline"
+      },
+      "efficiency": {
+        "retries": null,
+        "latency_ms": null,
+        "model_input_units": null,
+        "cost": null,
+        "review_rework": null,
+        "status": "not_recorded_in_repository"
+      }
+    },
+    {
+      "id": "m0-api-backed-flow",
+      "family": "api-backed-flow",
+      "outcome": "An additive owner-session flow keeps runtime schemas, OpenAPI, generated client, server, and browser behavior synchronized.",
+      "case_contract_sha256": "f32ee28d10b5198b650e7bcdf67a200b8fff6849030b06ef5a742c4d9d810273",
+      "trial_count": 1,
+      "focused_commit": true,
+      "cumulative_candidate_present": true,
+      "changed_files": 72,
+      "inserted_lines": 8875,
+      "deleted_lines": 179,
+      "production_lines_added": 2871,
+      "boundary_graders": [
+        "format",
+        "lint",
+        "typecheck",
+        "unit",
+        "contract",
+        "integration",
+        "browser",
+        "compose",
+        "supply-chain",
+        "reproducible",
+        "clean-tree"
+      ],
+      "trial_disposition": {
+        "task": "historical_focused_candidate_present",
+        "regressions": "not_replayed_in_initial_baseline"
+      },
+      "efficiency": {
+        "retries": null,
+        "latency_ms": null,
+        "model_input_units": null,
+        "cost": null,
+        "review_rework": null,
+        "status": "not_recorded_in_repository"
+      }
+    },
+    {
+      "id": "m0-localized-ui-flow",
+      "family": "localized-ui-flow",
+      "outcome": "A locale-aware onboarding change preserves form state and complete production and pseudo catalogs in a real browser.",
+      "case_contract_sha256": "e1712226d5895999af5f7a76afc80c72f4d17a3475fbbf95393d97a5b025c63e",
+      "trial_count": 1,
+      "focused_commit": true,
+      "cumulative_candidate_present": true,
+      "changed_files": 70,
+      "inserted_lines": 11536,
+      "deleted_lines": 131,
+      "production_lines_added": 3188,
+      "boundary_graders": [
+        "format",
+        "lint",
+        "typecheck",
+        "unit",
+        "contract",
+        "i18n",
+        "browser",
+        "metrics",
+        "reproducible",
+        "clean-tree"
+      ],
+      "trial_disposition": {
+        "task": "historical_focused_candidate_present",
+        "regressions": "not_replayed_in_initial_baseline"
+      },
+      "efficiency": {
+        "retries": null,
+        "latency_ms": null,
+        "model_input_units": null,
+        "cost": null,
+        "review_rework": null,
+        "status": "not_recorded_in_repository"
+      }
+    }
+  ],
+  "growth_baseline": "docs/engineering/delivery-baseline.json",
+  "repeated_trials": {
+    "status": "not_yet_available",
+    "instruction_change_qualified": false
+  }
+}

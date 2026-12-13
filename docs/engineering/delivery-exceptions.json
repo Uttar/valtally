@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "exceptions": [
+    {
+      "metric": "bundle.raw_bytes",
+      "baseline": 396183,
+      "current": 410481,
+      "reason": "The first-account route adds the localized exact create, uncertain-commit replay, and GET recovery behavior without adding a production dependency.",
+      "cleanup_plan": "After the full account lifecycle provides concrete reuse, reassess route-level loading and shared form primitives and retire or reduce this edge without weakening accessible behavior.",
+      "removal_issue": "Reduce frontend complexity and bundle size"
+    },
+    {
+      "metric": "bundle.gzip_bytes",
+      "baseline": 116660,
+      "current": 119888,
+      "reason": "The compressed application now carries the first-account form, immutable create-result handling, conflict retry, read-back, and localized recovery states.",
+      "cleanup_plan": "Measure route splitting and proven shared UI primitives once the account lifecycle is complete, retaining only changes that lower compressed bytes without delaying or weakening the first-account flow.",
+      "removal_issue": "Reduce frontend complexity and bundle size"
+    },
+    {
+      "metric": "modules.server.complexity_per_function_ppm",
+      "baseline": 2204878,
+      "current": 2237705,
+      "reason": "The first real producer adds exact asset validation, durable replay, bounded concurrency, atomic audit/outbox writes, and rollback branches; the implementation was decomposed until maximum server complexity remained at the prior value of 12.",
+      "cleanup_plan": "After a second producer shows which replay and atomic-write steps are genuinely shared, extract only those common primitives and retire or reduce this edge from an exact remeasurement.",
+      "removal_issue": "Reduce server and verifier complexity"
+    },
+    {
+      "metric": "modules.server.complexity_decisions",
+      "baseline": 247,
+      "current": 302,
+      "reason": "Account creation introduces required authorization, exact-validation, idempotency, lock-timeout, replay, and all-or-nothing producer decisions while preserving a server complexity maximum of 12.",
+      "cleanup_plan": "Audit the accumulated producer decisions once a second producer exists, removing redundant branches and consolidating only behavior with multiple proven callers.",
+      "removal_issue": "Reduce server and verifier complexity"
+    },
+    {
+      "metric": "modules.server.duplicated_windows",
+      "baseline": 0,
+      "current": 387,
+      "reason": "The normalized windows arise from explicit immutable migration security clauses, parallel minimized audit/outbox writers, and tenant-scoped repository projections; keeping those ownership boundaries explicit is safer than a speculative generic writer.",
+      "cleanup_plan": "When a second producer is available, assess narrow shared helpers and reduce avoidable duplication without weakening immutable grants, RLS, or module ownership evidence.",
+      "removal_issue": "Reduce server and verifier complexity"
+    },
+    {
+      "metric": "modules.web.complexity_decisions",
+      "baseline": 182,
+      "current": 195,
+      "reason": "The localized first-account UI must distinguish stable retries, idempotency conflicts, uncertain committed responses, transient GET failures, and successful read-back without issuing a duplicate POST.",
+      "cleanup_plan": "After the account lifecycle demonstrates repeated mutation states, extract a focused retry/read-back primitive and remove redundant route decisions without changing recovery semantics.",
+      "removal_issue": "Reduce frontend complexity and bundle size"
+    },
+    {
+      "metric": "modules.web.duplicated_windows",
+      "baseline": 379,
+      "current": 654,
+      "reason": "The account route uses the established localized form, alert, summary, and message-descriptor shapes; normalized token windows classify that deliberate UI consistency as duplication even though text and domain behavior differ.",
+      "cleanup_plan": "Inspect repeated form and result-summary structures once the account lifecycle is complete and extract a component only where multiple concrete consumers preserve accessibility and locale behavior.",
+      "removal_issue": "Reduce frontend complexity and bundle size"
+    },
+    {
+      "metric": "modules.web.duplication_ppm",
+      "baseline": 39524,
+      "current": 59212,
+      "reason": "Adding the first localized account flow increases the share of established form and message-descriptor syntax in the still-small web module while preserving one source of truth for problem messages and field components.",
+      "cleanup_plan": "Remeasure once the account lifecycle is complete and consolidate only demonstrated common form/summary structures, with browser and pseudolocale evidence guarding against abstraction regressions.",
+      "removal_issue": "Reduce frontend complexity and bundle size"
+    },
+    {
+      "metric": "bundle.raw_bytes",
+      "baseline": 410481,
+      "current": 431649,
+      "reason": "The personal access token flow adds the generated PAT lifecycle client and the localized owner settings surface required for reauthentication, one-time credential disclosure, metadata listing, and revocation.",
+      "cleanup_plan": "Remeasure route splitting and shared settings primitives after the remaining owner settings flows exist, retaining the explicit one-time credential state boundary.",
+      "removal_issue": "Reduce frontend complexity and bundle size"
+    },
+    {
+      "metric": "bundle.gzip_bytes",
+      "baseline": 119888,
+      "current": 124505,
+      "reason": "The compressed application now includes the generated PAT contract plus localized recent-authentication, copy-once, dismissal, list, and revoke behavior.",
+      "cleanup_plan": "Evaluate route-level loading and proven shared settings components after adjacent flows land, without weakening keyboard, pseudolocale, or secret-lifetime behavior.",
+      "removal_issue": "Reduce frontend complexity and bundle size"
+    },
+    {
+      "metric": "modules.server.complexity_per_function_ppm",
+      "baseline": 2237705,
+      "current": 2384615,
+      "reason": "The personal access token flow introduces fail-closed master-key loading, purpose-separated PAT cryptography, recent-authentication checks, tenant-scoped lookup, lifecycle validation, and mixed-credential refusal while preserving the prior maximum complexity of 12.",
+      "cleanup_plan": "Remeasure Access command and authorization paths after a second PAT-consuming slice proves which transaction and scope checks have multiple concrete callers.",
+      "removal_issue": "Reduce server and verifier complexity"
+    },
+    {
+      "metric": "modules.server.complexity_decisions",
+      "baseline": 302,
+      "current": 396,
+      "reason": "The PAT boundary requires explicit decisions for key-source safety, strict token syntax, exact scope sets, expiry and revocation, recent authentication, tenant ownership, authorization challenges, and credential ambiguity.",
+      "cleanup_plan": "Audit the completed Access boundary after later commands exercise it and consolidate only repeated decisions that retain deny-by-default behavior and stable failures.",
+      "removal_issue": "Reduce server and verifier complexity"
+    },
+    {
+      "metric": "modules.server.duplicated_windows",
+      "baseline": 387,
+      "current": 406,
+      "reason": "The personal access token flow adds explicit Access-owned migration policies and parallel owner-session and PAT authorization paths whose normalized shapes overlap while their trust and tenant contexts remain distinct.",
+      "cleanup_plan": "Compare the authorization paths after the next PAT consumer exists and remove only duplication that can share code without combining trust boundaries or table ownership.",
+      "removal_issue": "Reduce server and verifier complexity"
+    },
+    {
+      "metric": "modules.web.complexity_decisions",
+      "baseline": 195,
+      "current": 217,
+      "reason": "The owner settings flow distinguishes recent-authentication recovery, one-time disclosure and dismissal, safe copy feedback, lifecycle failures, and revocation without persistent credential storage.",
+      "cleanup_plan": "Remeasure once adjacent settings flows establish reusable state transitions and will preserve the direct-call boundary that keeps credentials out of query caches.",
+      "removal_issue": "Reduce frontend complexity and bundle size"
+    },
+    {
+      "metric": "modules.web.duplicated_windows",
+      "baseline": 654,
+      "current": 1043,
+      "reason": "The PAT settings surface deliberately follows the established localized form, problem-message, alert, and action structures while keeping secret-bearing issue state outside shared mutation caches.",
+      "cleanup_plan": "Inspect repeated settings form and feedback structures after more concrete consumers exist, extracting only components that preserve accessibility and credential isolation.",
+      "removal_issue": "Reduce frontend complexity and bundle size"
+    },
+    {
+      "metric": "modules.web.duplication_ppm",
+      "baseline": 59212,
+      "current": 73184,
+      "reason": "The localized PAT form and final pagination, clipboard-recovery, and accessible-label corrections reuse established UI syntax while added behavior lowers the measured duplication density from its prior terminal.",
+      "cleanup_plan": "Remeasure after the next settings slices and consolidate demonstrated common presentation structures without retaining raw credentials beyond the one-time view.",
+      "removal_issue": "Reduce frontend complexity and bundle size"
+    },
+    {
+      "metric": "modules.delivery.complexity_decisions",
+      "baseline": 1847,
+      "current": 1868,
+      "reason": "Policy epoch 3 adds exact schema and inventory validation, fixed two-epoch trial decisions, constant-error artifact readers, and first-add transition checks while the delivery complexity maximum stays at 170 and per-function complexity decreases.",
+      "cleanup_plan": "Remeasure evaluator decision density after the next policy evolution, extract only behavior proven common to another epoch, and retire or reduce this edge without broadening exemptions or weakening fail-closed checks.",
+      "removal_issue": "Reduce server and verifier complexity"
+    },
+    {
+      "metric": "modules.delivery.complexity_decisions",
+      "baseline": 1868,
+      "current": 1873,
+      "reason": "The token lifecycle update makes the Compose app key independently mandatory and adds verifier decisions for exact canonical key format, ambient overwrite, credential uniqueness, private capture, and the no-key configuration refusal.",
+      "cleanup_plan": "Remeasure the verifier credential boundary after another independent runtime secret exists and consolidate only proven shared checks without weakening fail-fast interpolation or private-capture coverage.",
+      "removal_issue": "Reduce server and verifier complexity"
+    },
+    {
+      "metric": "bundle.raw_bytes",
+      "baseline": 431649,
+      "current": 433303,
+      "reason": "The token lifecycle update adds the generated bounded PAT page contract plus localized previous/next controls, keyboard-selectable one-time disclosure, and prefix-specific accessible revoke labeling without a new dependency.",
+      "cleanup_plan": "Remeasure generated-client and settings-route bytes after adjacent paged settings flows establish concrete reuse, preserving bounded navigation and the transient credential boundary.",
+      "removal_issue": "Reduce frontend complexity and bundle size"
+    },
+    {
+      "metric": "bundle.gzip_bytes",
+      "baseline": 124505,
+      "current": 124877,
+      "reason": "The compressed application now carries cursor serialization, two localized page actions, clipboard refusal recovery, and distinct prefix-bearing revoke names.",
+      "cleanup_plan": "Reassess route splitting and proven shared pagination or disclosure controls after another settings consumer exists, without weakening keyboard, locale, or credential-lifetime behavior.",
+      "removal_issue": "Reduce frontend complexity and bundle size"
+    },
+    {
+      "metric": "modules.server.complexity_per_function_ppm",
+      "baseline": 2384615,
+      "current": 2405594,
+      "reason": "The corrected Access boundary adds exact credential schemas, bounded tenant-scoped cursor paging, and credential-aware dual-auth challenges while server maximum complexity remains 12.",
+      "cleanup_plan": "Remeasure after another Access collection or dual-auth route proves reusable validation and challenge decisions, consolidating only code that preserves fail-closed tenant behavior.",
+      "removal_issue": "Reduce server and verifier complexity"
+    },
+    {
+      "metric": "modules.server.complexity_decisions",
+      "baseline": 396,
+      "current": 402,
+      "reason": "Token pagination requires explicit decisions for the 200-row cursor boundary, continuation detection, malformed query refusal, and Session-versus-Bearer challenge selection.",
+      "cleanup_plan": "Audit these decisions after a second credential-aware paged Access command exists and remove only branches whose consolidation retains exact public and tenant contracts.",
+      "removal_issue": "Reduce server and verifier complexity"
+    },
+    {
+      "metric": "modules.server.duplicated_windows",
+      "baseline": 406,
+      "current": 409,
+      "reason": "The Access-owned token list now follows the established stable UUID page shape while keeping its membership check, tenant context, metadata projection, and failure contract explicit.",
+      "cleanup_plan": "Compare the space and PAT page implementations after another collection exists and extract only an ownership-safe cursor primitive with multiple concrete consumers.",
+      "removal_issue": "Reduce server and verifier complexity"
+    },
+    {
+      "metric": "modules.web.complexity_max",
+      "baseline": 17,
+      "current": 21,
+      "reason": "The existing PAT settings orchestrator now owns bounded page history, deterministic missing-or-denied clipboard recovery, and one-time credential focus while retaining direct state outside query caches.",
+      "cleanup_plan": "Split a settings subcomponent only after adjacent flows prove a stable boundary, preserving focus return, cursor replay, and non-persistent credential handling.",
+      "removal_issue": "Reduce frontend complexity and bundle size"
+    },
+    {
+      "metric": "modules.web.complexity_decisions",
+      "baseline": 217,
+      "current": 229,
+      "reason": "Required PWA behavior now branches explicitly on cursor history, continuation presence, Clipboard API availability and refusal, and revoked metadata without treating client time as authority.",
+      "cleanup_plan": "Audit the completed settings flows for proven shared pagination and focus transitions and remove only decisions whose consolidation preserves the tested browser outcomes.",
+      "removal_issue": "Reduce frontend complexity and bundle size"
+    },
+    {
+      "metric": "modules.web.duplicated_windows",
+      "baseline": 1043,
+      "current": 1051,
+      "reason": "The two localized page actions and explicit settings buttons retain the established action markup and focus-visible styling, which the normalized-window measure classifies as repeated UI structure.",
+      "cleanup_plan": "Compare action groups after another paged settings consumer lands and share markup only where keyboard order, responsive layout, and localized names remain unchanged.",
+      "removal_issue": "Reduce frontend complexity and bundle size"
+    },
+    {
+      "metric": "bundle.raw_bytes",
+      "baseline": 433303,
+      "current": 446409,
+      "reason": "Account setup adds the generated account contract, localized account setup, bounded account recovery, and the copied-workspace helper package required for the first account slice without a production dependency.",
+      "cleanup_plan": "Reassess route splitting and proven shared account/settings primitives after adjacent flows establish concrete reuse, preserving accessible recovery and generated-client boundaries.",
+      "removal_issue": "Reduce frontend complexity and bundle size"
+    },
+    {
+      "metric": "bundle.gzip_bytes",
+      "baseline": 124877,
+      "current": 127494,
+      "reason": "The compressed application now carries the account form, truthful role selection, cursor paging, retry/read-back states, and localized validation.",
+      "cleanup_plan": "Measure route-level loading and shared account/settings behavior after more concrete consumers exist, retaining narrow, keyboard-accessible recovery states.",
+      "removal_issue": "Reduce frontend complexity and bundle size"
+    },
+    {
+      "metric": "modules.server.complexity_per_function_ppm",
+      "baseline": 2405594,
+      "current": 2571429,
+      "reason": "Account setup adds the Ledger account topology, exact asset prerequisite handling, cursor projection, PAT/session authorization, atomic mutation effects, and bounded agent-helper API bridge while maximum server complexity remains 12.",
+      "cleanup_plan": "Remeasure the account and PAT-consuming paths after another concrete Ledger producer exists and extract only ownership-safe repeated decisions.",
+      "removal_issue": "Reduce server and verifier complexity"
+    },
+    {
+      "metric": "modules.server.complexity_decisions",
+      "baseline": 402,
+      "current": 616,
+      "reason": "Account setup requires explicit decisions for account type-role validation, asset prerequisites, cursor bounds, dual authentication scopes, idempotent atomic writes, helper protocol limits, and secret-safe error projection.",
+      "cleanup_plan": "Audit these branches after a second Ledger producer and helper-consuming command exist, consolidating only behavior with proven callers and unchanged deny-by-default boundaries.",
+      "removal_issue": "Reduce server and verifier complexity"
+    },
+    {
+      "metric": "modules.server.duplicated_windows",
+      "baseline": 409,
+      "current": 425,
+      "reason": "Account setup retains explicit migration security clauses, Ledger projections, authorization paths, and helper protocol validation so ownership, RLS, and credential boundaries remain independently auditable.",
+      "cleanup_plan": "Compare the account and adjacent producer paths after another concrete consumer exists and remove only duplication that can be shared without crossing module ownership or trust boundaries.",
+      "removal_issue": "Reduce server and verifier complexity"
+    },
+    {
+      "metric": "modules.web.complexity_per_function_ppm",
+      "baseline": 2221477,
+      "current": 2325123,
+      "reason": "Account setup makes onboarding distinguish truthful account roles, bounded pagination, generated-client writes, uncertain commit recovery, read-back confirmation, and localized failures while preserving narrow bidi behavior.",
+      "cleanup_plan": "Remeasure the onboarding route after adjacent account/settings flows establish repeated transitions and extract only proven accessible state primitives.",
+      "removal_issue": "Reduce frontend complexity and bundle size"
+    },
+    {
+      "metric": "modules.web.complexity_decisions",
+      "baseline": 229,
+      "current": 269,
+      "reason": "Account setup adds explicit UI branches for account role/type pairing, continuation cursors, retry identity, post-write read-back, field-safe failures, and locale-aware narrow layouts.",
+      "cleanup_plan": "Audit these decisions after more account lifecycle consumers exist and remove only branches whose consolidation preserves browser accessibility, localization, and retry semantics.",
+      "removal_issue": "Reduce frontend complexity and bundle size"
+    },
+    {
+      "metric": "modules.web.duplicated_windows",
+      "baseline": 1051,
+      "current": 1304,
+      "reason": "The account setup surface deliberately reuses established localized form, alert, field, action, and feedback structures while adding the required account lifecycle behavior.",
+      "cleanup_plan": "Inspect repeated form and result structures after another account consumer lands and extract only components that preserve keyboard order, pseudolocale expansion, and bidi layout.",
+      "removal_issue": "Reduce frontend complexity and bundle size"
+    },
+    {
+      "metric": "modules.web.duplication_ppm",
+      "baseline": 73184,
+      "current": 77279,
+      "reason": "Account setup increases the share of established localized form and message-descriptor syntax in the small web module while keeping generated API calls and account recovery states explicit.",
+      "cleanup_plan": "Remeasure after the next account/settings slices and consolidate only demonstrated common presentation structures with browser and locale evidence.",
+      "removal_issue": "Reduce frontend complexity and bundle size"
+    },
+    {
+      "metric": "modules.server.duplication_ppm",
+      "baseline": 0,
+      "current": 11089,
+      "reason": "Account setup retains explicit migration policies, module-owned projections, and helper protocol boundaries; the measured density is below the prior terminal while the original baseline still requires an exact exception.",
+      "cleanup_plan": "Remeasure after another concrete Ledger producer exists and consolidate only repeated ownership-safe code without weakening RLS, grants, or credential isolation.",
+      "removal_issue": "Reduce server and verifier complexity"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  min-block-size: 2.75rem;
+  margin-block-end: 1.25rem;
+}
+.text {
+  min-inline-size: 0;
+}
+.header h1 {
+  margin: 0;
+  font-size: clamp(1.625rem, 2.35vw, 2rem);
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+.header h1:focus {
+  outline: none;
+}
+.header p {
+  margin: 0.35rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+@media (max-width: 600px) {
+  .header {
+    gap: 0.55rem;
+    margin-block-end: 1rem;
+  }
+  .actions :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    max-inline-size: 100%;
+  }
+}

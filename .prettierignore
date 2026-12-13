@@ -1,0 +1,19 @@
+dist/
+pnpm-lock.yaml
+
+# Written by its generator, byte-compared by scripts/verify.sh, and never edited by
+# hand. A second formatter would only be able to disagree with it.
+openapi/
+
+# Prose is maintained by hand. Prettier's Markdown output pads every table cell and
+# rewrites list spacing, which turns an edit to one sentence of a living plan into a
+# whole-file diff and buries the change under formatting. Code and configuration are
+# formatted; documents are reviewed.
+*.md
+
+# The extracted source catalog and the compiled abstract-syntax catalogs beside it are
+# written by the FormatJS toolchain and byte-compared by scripts/verify.sh. A second
+# formatter could only disagree with the generator. The Russian catalog is written by
+# hand and stays formatted.
+locales/web/en.json
+locales/compiled/

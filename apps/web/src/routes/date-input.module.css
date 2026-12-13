@@ -1,0 +1,185 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-inline-size: 0;
+}
+.error {
+  color: var(--danger);
+  font-size: 0.875rem;
+}
+
+.control {
+  position: relative;
+  min-inline-size: 0;
+}
+
+[data-date-field] > label[data-date-label] {
+  display: block;
+  margin: 0;
+}
+
+[data-date-field] .control .input {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  box-sizing: border-box;
+  padding: 0.5rem;
+  padding-inline-end: 3rem;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  font: inherit;
+  color: inherit;
+  background: var(--vt-bg-input, var(--surface-raised));
+}
+
+.input::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+[data-date-field] .control .trigger {
+  position: absolute;
+  inset-inline-end: 1px;
+  inset-block: 1px;
+  inline-size: 2.75rem;
+  min-block-size: 2.5rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-inline-start: 1px solid var(--line);
+  border-radius: 0 0.35rem 0.35rem 0;
+  background: var(--surface-raised);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.popup[data-date-picker] {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0.75rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: 0 0.5rem 2rem var(--line);
+  font:
+    1rem/1.4 system-ui,
+    sans-serif;
+}
+
+.popup[data-date-picker] .heading,
+.popup[data-date-picker] .navigation,
+.popup[data-date-picker] .actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.popup[data-date-picker] .heading {
+  justify-content: space-between;
+  margin-block-end: 0.5rem;
+}
+
+.popup[data-date-picker] button,
+.popup[data-date-picker] select,
+.popup[data-date-picker] input {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  margin: 0;
+  padding: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: inherit;
+}
+
+.popup[data-date-picker] button {
+  cursor: pointer;
+}
+
+.popup[data-date-picker] .navigation > button,
+.popup[data-date-picker] .heading > button {
+  min-inline-size: 2.75rem;
+}
+
+.popup[data-date-picker] .navigation > select {
+  flex: 1;
+  inline-size: 0;
+}
+
+.popup[data-date-picker] .navigation > input {
+  inline-size: 5.25rem;
+}
+
+.popup[data-date-picker] .grid {
+  table-layout: fixed;
+  inline-size: 100%;
+  border-collapse: collapse;
+  margin-block: 0.5rem;
+}
+
+.popup[data-date-picker] .grid th,
+.popup[data-date-picker] .grid td {
+  padding: 0;
+  border: 0;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.popup[data-date-picker] .grid button {
+  inline-size: 100%;
+  border-color: transparent;
+}
+
+.popup[data-date-picker] [aria-selected='true'] button,
+.popup[data-date-picker] button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.popup[data-date-picker] button[aria-current='date'] {
+  border-color: var(--accent);
+}
+
+.popup[data-date-picker] button:disabled,
+.popup[data-date-picker] button[aria-disabled='true'],
+.control:has(input:disabled) .trigger {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.popup[data-date-picker] button:focus-visible,
+.popup[data-date-picker] select:focus-visible,
+.popup[data-date-picker] input:focus-visible,
+.control :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.popup[data-date-picker] .months {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-block: 0.75rem;
+}
+
+.popup[data-date-picker] .actions {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.popup[data-date-picker] .help {
+  margin-block: 0.5rem 0;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+[data-date-field] .control .input[aria-invalid='true'] {
+  border-color: var(--danger);
+}

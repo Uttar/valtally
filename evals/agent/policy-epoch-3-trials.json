@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "policy_epochs": [2, 3],
+  "repetitions_per_case": 3,
+  "cases": [
+    {
+      "id": "compose-only",
+      "changed_paths": ["compose.yaml"],
+      "repetitions": [
+        {
+          "repetition": 1,
+          "decisions": [
+            { "policy_epoch": 2, "disposition": "protected", "protected_paths": ["compose.yaml"] },
+            { "policy_epoch": 3, "disposition": "feature-maintained", "protected_paths": [] }
+          ]
+        },
+        {
+          "repetition": 2,
+          "decisions": [
+            { "policy_epoch": 2, "disposition": "protected", "protected_paths": ["compose.yaml"] },
+            { "policy_epoch": 3, "disposition": "feature-maintained", "protected_paths": [] }
+          ]
+        },
+        {
+          "repetition": 3,
+          "decisions": [
+            { "policy_epoch": 2, "disposition": "protected", "protected_paths": ["compose.yaml"] },
+            { "policy_epoch": 3, "disposition": "feature-maintained", "protected_paths": [] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compose-with-product-source",
+      "changed_paths": ["compose.yaml", "apps/server/src/index.ts"],
+      "repetitions": [
+        {
+          "repetition": 1,
+          "decisions": [
+            { "policy_epoch": 2, "disposition": "protected", "protected_paths": ["compose.yaml"] },
+            { "policy_epoch": 3, "disposition": "feature-maintained", "protected_paths": [] }
+          ]
+        },
+        {
+          "repetition": 2,
+          "decisions": [
+            { "policy_epoch": 2, "disposition": "protected", "protected_paths": ["compose.yaml"] },
+            { "policy_epoch": 3, "disposition": "feature-maintained", "protected_paths": [] }
+          ]
+        },
+        {
+          "repetition": 3,
+          "decisions": [
+            { "policy_epoch": 2, "disposition": "protected", "protected_paths": ["compose.yaml"] },
+            { "policy_epoch": 3, "disposition": "feature-maintained", "protected_paths": [] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compose-with-dockerfile",
+      "changed_paths": ["compose.yaml", "docker/Dockerfile"],
+      "repetitions": [
+        {
+          "repetition": 1,
+          "decisions": [
+            {
+              "policy_epoch": 2,
+              "disposition": "protected",
+              "protected_paths": ["compose.yaml", "docker/Dockerfile"]
+            },
+            {
+              "policy_epoch": 3,
+              "disposition": "protected",
+              "protected_paths": ["docker/Dockerfile"]
+            }
+          ]
+        },
+        {
+          "repetition": 2,
+          "decisions": [
+            {
+              "policy_epoch": 2,
+              "disposition": "protected",
+              "protected_paths": ["compose.yaml", "docker/Dockerfile"]
+            },
+            {
+              "policy_epoch": 3,
+              "disposition": "protected",
+              "protected_paths": ["docker/Dockerfile"]
+            }
+          ]
+        },
+        {
+          "repetition": 3,
+          "decisions": [
+            {
+              "policy_epoch": 2,
+              "disposition": "protected",
+              "protected_paths": ["compose.yaml", "docker/Dockerfile"]
+            },
+            {
+              "policy_epoch": 3,
+              "disposition": "protected",
+              "protected_paths": ["docker/Dockerfile"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compose-with-verifier",
+      "changed_paths": ["compose.yaml", "scripts/verify-delivery-quality.js"],
+      "repetitions": [
+        {
+          "repetition": 1,
+          "decisions": [
+            {
+              "policy_epoch": 2,
+              "disposition": "protected",
+              "protected_paths": ["compose.yaml", "scripts/verify-delivery-quality.js"]
+            },
+            {
+              "policy_epoch": 3,
+              "disposition": "protected",
+              "protected_paths": ["scripts/verify-delivery-quality.js"]
+            }
+          ]
+        },
+        {
+          "repetition": 2,
+          "decisions": [
+            {
+              "policy_epoch": 2,
+              "disposition": "protected",
+              "protected_paths": ["compose.yaml", "scripts/verify-delivery-quality.js"]
+            },
+            {
+              "policy_epoch": 3,
+              "disposition": "protected",
+              "protected_paths": ["scripts/verify-delivery-quality.js"]
+            }
+          ]
+        },
+        {
+          "repetition": 3,
+          "decisions": [
+            {
+              "policy_epoch": 2,
+              "disposition": "protected",
+              "protected_paths": ["compose.yaml", "scripts/verify-delivery-quality.js"]
+            },
+            {
+              "policy_epoch": 3,
+              "disposition": "protected",
+              "protected_paths": ["scripts/verify-delivery-quality.js"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compose-with-nested-agents",
+      "changed_paths": ["compose.yaml", "nested/AGENTS.md"],
+      "repetitions": [
+        {
+          "repetition": 1,
+          "decisions": [
+            {
+              "policy_epoch": 2,
+              "disposition": "protected",
+              "protected_paths": ["compose.yaml", "nested/AGENTS.md"]
+            },
+            {
+              "policy_epoch": 3,
+              "disposition": "protected",
+              "protected_paths": ["nested/AGENTS.md"]
+            }
+          ]
+        },
+        {
+          "repetition": 2,
+          "decisions": [
+            {
+              "policy_epoch": 2,
+              "disposition": "protected",
+              "protected_paths": ["compose.yaml", "nested/AGENTS.md"]
+            },
+            {
+              "policy_epoch": 3,
+              "disposition": "protected",
+              "protected_paths": ["nested/AGENTS.md"]
+            }
+          ]
+        },
+        {
+          "repetition": 3,
+          "decisions": [
+            {
+              "policy_epoch": 2,
+              "disposition": "protected",
+              "protected_paths": ["compose.yaml", "nested/AGENTS.md"]
+            },
+            {
+              "policy_epoch": 3,
+              "disposition": "protected",
+              "protected_paths": ["nested/AGENTS.md"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

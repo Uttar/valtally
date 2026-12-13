@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "entry_point": "scripts/verify.sh",
+  "optional_checks": ["metrics", "agent-eval"],
+  "gates": [
+    {
+      "name": "smoke",
+      "evidence": [
+        "Local Node 24 type checks; bounded HTTP, finance, import and UI assertions; selection and deadline regressions"
+      ],
+      "real_boundary": false
+    },
+    {
+      "name": "github-ci",
+      "evidence": [
+        "Explicit 30-second CI-only profile; financial and interface MCP coverage plus fast finance, PAT scope, import and precondition tests and selection/failure/deadline regressions"
+      ],
+      "real_boundary": false
+    },
+    {
+      "name": "format",
+      "evidence": ["Prettier check over committed engineering sources"],
+      "real_boundary": false
+    },
+    {
+      "name": "lint",
+      "evidence": ["ESLint and localization mutation fixtures"],
+      "real_boundary": false
+    },
+    {
+      "name": "typecheck",
+      "evidence": ["Strict root, server, and web TypeScript projects"],
+      "real_boundary": false
+    },
+    {
+      "name": "unit",
+      "evidence": ["Application unit suite and delivery-policy mutation suite"],
+      "real_boundary": false
+    },
+    {
+      "name": "contract",
+      "evidence": ["OpenAPI regeneration, generated-client compilation, and drift mutations"],
+      "real_boundary": false
+    },
+    {
+      "name": "i18n",
+      "evidence": ["Catalog extraction, pseudolocale compilation, parity, and lazy-bundle graph"],
+      "real_boundary": false
+    },
+    {
+      "name": "architecture",
+      "evidence": ["Cumulative ownership and tenancy conformance with false-green mutations"],
+      "real_boundary": false
+    },
+    {
+      "name": "integration",
+      "evidence": ["Real PostgreSQL migration, role, RLS, isolation, and schema-state tests"],
+      "real_boundary": true
+    },
+    {
+      "name": "browser",
+      "evidence": ["Deployed Chromium onboarding, locale, keyboard, focus, and axe flow"],
+      "real_boundary": true
+    },
+    {
+      "name": "compose",
+      "evidence": ["Fresh, blocked, racing, restarted, and privacy-scanned Compose deployment"],
+      "real_boundary": true
+    },
+    {
+      "name": "supply-chain",
+      "evidence": [
+        "Exact-candidate dependency and secret scan plus saved release-image scan",
+        "Private real-scanner canary, schema/coverage binding, and raw-artifact cleanup"
+      ],
+      "real_boundary": true
+    },
+    {
+      "name": "metrics",
+      "evidence": [
+        "Complete-scope dependency, duplication, complexity, dead-file, and all-asset bundle baseline",
+        "Trusted history anchor and exact externally reviewed regression tuples"
+      ],
+      "real_boundary": false
+    },
+    {
+      "name": "agent-eval",
+      "evidence": [
+        "Outcome-bound migration, API-backed, and localized-UI seed report",
+        "Strict canonical Git evidence and trusted-range harness qualification decision"
+      ],
+      "real_boundary": false
+    },
+    {
+      "name": "reproducible",
+      "evidence": [
+        "Pinned inputs, documented configuration, generated artifacts, and build-context checks"
+      ],
+      "real_boundary": true
+    },
+    {
+      "name": "clean-tree",
+      "evidence": ["Generic diagnostic over exact Git porcelain state"],
+      "real_boundary": false
+    }
+  ],
+  "default_checks": ["smoke"],
+  "smoke_timeout_seconds": 120,
+  "github_ci_timeout_seconds": 30,
+  "full_suite_argument": "--full"
+}
